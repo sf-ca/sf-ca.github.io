@@ -42,7 +42,9 @@ page), `fonts/`, `cli.py`.
 - The workflow opens an issue if biblia.com lists a second Chinese Bible; the page
   offers no choice in Chinese until then.
 - Links to biblia.com go through `bible/open/` on a click, so that an iPhone does not
-  open them in the Logos app.
+  open them in the Logos app (biblia.com claims `/bible/*` for it). Confirmed on a
+  phone in December 2026; a desktop browser cannot test it. Links in the calendar feed
+  are direct and do open in Logos, which is fine: NKJV and ESV load there.
 - If a test reports a missing character, run `pixi run fonts`.
 - "Today" on the page is the date in San Francisco, not the visitor's.
 - GitHub stops the monthly schedule after 60 days without activity in a public
