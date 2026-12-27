@@ -10,18 +10,18 @@ from .plan import Day, Item
 TITLES = {
     "reading": {
         "en": "SFCA Bible Reading Plan",
-        "zh-Hant": "三藩市教會讀經進度",
-        "zh-Hans": "三藩市教会读经进度",
+        "zh-Hant": "三藩市基督教會讀經進度",
+        "zh-Hans": "三藩市基督教会读经进度",
     },
     "study": {
         "en": "SFCA Bible Study Plan",
-        "zh-Hant": "三藩市教會查經進度",
-        "zh-Hans": "三藩市教会查经进度",
+        "zh-Hant": "三藩市基督教會查經進度",
+        "zh-Hans": "三藩市基督教会查经进度",
     },
     "all": {
         "en": "SFCA Bible Plan",
-        "zh-Hant": "三藩市教會聖經進度",
-        "zh-Hans": "三藩市教会圣经进度",
+        "zh-Hant": "三藩市基督教會聖經進度",
+        "zh-Hans": "三藩市基督教会圣经进度",
     },
 }
 
