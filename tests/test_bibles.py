@@ -18,6 +18,10 @@ PAGE = """
 <li><a class="version-link " href="/bible/kjvapoc">
   <span class="version-label">KJV Apoc</span>
   <span class="version-title">The King James Version Apocrypha</span>
+</a></li>
+<li><a class="version-link " href="/bible/douayrheims">
+  <span class="version-label">D-R</span>
+  <span class="version-title">Douay-Rheims Bible</span>
 </a></li></ul></section>
 <section class="version-group"><h2 class="version-language">French</h2><ul>
 <li><a class="version-link " href="/bible/lsg">

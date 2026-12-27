@@ -15,7 +15,8 @@ turns them into:
 English readers can choose which Bible the passages link to. The list comes from
 [biblia.com](https://biblia.com/bible/) each time the site is published.
 
-Every push to `main` publishes the site.
+The page and the feed cover this year and the two after it. Every push to `main`
+publishes the site.
 
 ## Embed the page
 

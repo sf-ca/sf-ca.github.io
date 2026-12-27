@@ -61,7 +61,7 @@ def check(args: argparse.Namespace) -> int:
 
 def write_site(args: argparse.Namespace) -> int:
     site.build(args.out, args.year, args.url)
-    print(f"{args.out}: {args.year} and {args.year + 1}")
+    print(f"{args.out}: {args.year} to {args.year + site.AHEAD}")
     return 0
 
 

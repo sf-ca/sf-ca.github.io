@@ -15,6 +15,20 @@ from .fonts import FONTS
 from .plan import Item
 from .text import MONTHS, NAMES, TEXT, WEEKDAYS
 
+#: Years to show after the current one. The study plan of a year can come late, but
+#: its reading is known, so there is always at least a year of it ahead.
+AHEAD = 2
+#: Passages open through this page, which goes on to biblia.com by itself. An iPhone
+#: with the Logos app would open a direct link in the app, which wants to sell the Bible.
+OPEN = """<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>biblia.com</title>
+<script>
+  const passage = location.hash.slice(1);
+  if (/^[\\w-]+\\/[\\w.-]+$/.test(passage)) location.replace("https://biblia.com/bible/" + passage);
+</script>
+"""
 HOME = '<!doctype html><meta http-equiv="refresh" content="0; url=https://sf-ca.org/">'
 
 
@@ -109,7 +123,7 @@ def bibles_html(lang: str) -> str:
 
 
 def build(root: Path, year: int, url: str) -> None:
-    """Write the whole site, covering `year` and the year after.
+    """Write the whole site, covering `year` and the years after it.
 
     A year can be printed once it has a study plan.
     """
@@ -126,7 +140,9 @@ def build(root: Path, year: int, url: str) -> None:
         ],
     )
     page = files("sfca_bible").joinpath("page.html").read_text(encoding="utf-8")
-    years = (year, year + 1)
+    (out / "open").mkdir()
+    (out / "open" / "index.html").write_text(OPEN, encoding="utf-8")
+    years = range(year, year + AHEAD + 1)
     for lang in LANGS:
         plans = {
             "reading": [day for y in years for day in plan.reading(y)],
@@ -165,6 +181,7 @@ def build(root: Path, year: int, url: str) -> None:
             ),
             bibles=bibles_html(lang),
             years="".join(year_html(y, lang) for y in years),
+            soon="" if plans["study"] else f'<p class="soon">{TEXT[lang]["soon"]}</p>',
             verses="".join(verses_html(y, lang) for y in years),
         )
         (out / lang).mkdir()

@@ -134,7 +134,8 @@
   }
 
   /* study: only the study days, laid out as on the printed schedule */
-  .meeting { display: none }
+  .meeting, .soon { display: none }
+  .only-study .soon { display: block; padding-block: 1rem }
   .only-study .year:not(.has-study), .only-study li, .js .only-study li { display: none }
   .only-study .meeting { display: flex; justify-content: space-between; align-items: baseline; padding: .6rem 0 .4rem }
   .only-study .meeting b { font-size: 1.25rem; font-weight: 400 }
@@ -205,6 +206,7 @@
   </div>
 </header>
 <main>
+$soon
 $years
 </main>
 $verses
@@ -231,9 +233,9 @@ $verses
     const hash = "#" + view + "/" + month;
     history.replaceState(null, "", hash);
     for (const a of all("nav a[lang]")) a.hash = hash;
-    // a year without verses of its own shows those of the next plan
+    // a year without verses of its own shows those of the last plan before it, or the first
     const verses = all("aside"), year = view == "study" ? document.querySelector(".coming")?.id : "d" + month;
-    const shown = verses.find(v => v.id.slice(1) == year?.slice(1, 5)) ?? verses[0];
+    const shown = verses.findLast(v => v.id.slice(1) <= (year ?? "d9999").slice(1, 5)) ?? verses[0];
     for (const v of verses) v.classList.toggle("on", v == shown);
     choose(month == thisMonth && today || all("#m" + month + " li")[0]);
     // scroll this page only: scrollIntoView would also move the page around the frame
@@ -283,6 +285,13 @@ $verses
     read();
     bible.onchange = () => { read(); try { localStorage.bible = bible.value } catch {} };
   }
+  // passages open through a page that goes on to biblia.com by itself: see OPEN in site.py
+  document.addEventListener("click", event => {
+    const a = event.target.closest('a[href^="https://biblia.com/bible/"]');
+    if (!a || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    open("../open/#" + a.href.split("/bible/")[1], "_blank", "noopener");
+  });
   // close the menu on a click elsewhere
   const menu = document.querySelector("details");
   document.addEventListener("click", event => { if (!menu.contains(event.target)) menu.open = false });

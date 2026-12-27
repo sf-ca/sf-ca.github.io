@@ -20,6 +20,10 @@ LANGUAGES = {
 }
 
 
+#: Douay-Rheims counts most psalms one lower, so a link would open the wrong psalm.
+LEFT_OUT = {"douayrheims"}
+
+
 def text(html: str, kind: str) -> str:
     found = re.search(rf'<span class="version-{kind}">(.*?)</span>', html, re.DOTALL)
     return unescape(found[1]).strip() if found else ""
@@ -39,7 +43,7 @@ def parse(page: str) -> list[dict[str, str]]:
             label, title = text(body, "label"), text(body, "title")
             row = {"lang": lang, "label": label, "title": title or label, "stem": stem}
             # these hold none of the books in our plans
-            if "Apocrypha" not in row["title"]:
+            if "Apocrypha" not in row["title"] and stem not in LEFT_OUT:
                 rows.append(row)
     return rows
 
