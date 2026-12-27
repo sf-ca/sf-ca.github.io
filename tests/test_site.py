@@ -11,7 +11,9 @@ def test_site(tmp_path):
         days = re.findall(r'<li id="d([\d-]+)"', page)
         assert len(days) == len(set(days)) == 365 * 2
         assert days == sorted(days)
+        assert page.count("<section id=") == 24
         assert page.count('<p class="study">') == (53 if lang == "en" else 52)
+        assert page.count('has-study"><time') == page.count('<p class="study">')
         assert f"cid=webcal%3A%2F%2Fexample.org%2Fbible%2F{lang}.ics" in page
         # every file the page refers to exists; only 2027 has a study plan
         files = re.findall(r'(?:href="|url\()(\.\./[^")]+)', page)

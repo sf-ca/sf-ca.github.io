@@ -9,6 +9,7 @@ from string import Template
 from urllib.parse import quote
 
 from . import LANGS, ics, pdf, plan
+from .bible import BIBLES
 from .fonts import FONTS
 from .plan import Item
 from .text import MONTHS, NAMES, TEXT, WEEKDAYS
@@ -17,39 +18,54 @@ HOME = '<!doctype html><meta http-equiv="refresh" content="0; url=https://sf-ca.
 
 
 def item_html(item: Item, lang: str) -> str:
-    """A passage. With several Bibles, the first is behind the passage itself."""
-    title, links = item.title(lang), item.links(lang)
-    if not links:
-        return f"<span>{title}</span>"
-    if len(links) == 1:
-        return f'<span><a href="{escape(links[0][1])}">{title}</a></span>'
-    bibles = " ".join(f'<a href="{escape(url)}">{bible}</a>' for bible, url in links)
-    return f"<span>{title} <small>{bibles}</small></span>"
+    """A passage, linked to the first Bible. The page can switch to the others."""
+    # word joiners keep a range such as 22–26 on one line
+    title = item.title(lang).replace("–", "\u2060–\u2060")
+    links = item.links(lang)
+    return f'<a href="{escape(links[0][1])}">{title}</a>' if links else title
 
 
-def days_html(plans: dict[str, list[plan.Day]], lang: str) -> str:
+def months_html(plans: dict[str, list[plan.Day]], lang: str) -> str:
+    """A section for each month. The style sheet makes a grid or a list of it."""
     rows = sorted(
         ((day, kind, items) for kind in plans for day, items in plans[kind]),
         key=lambda row: row[:2],
     )
+    weekdays = "".join(
+        f"<span>{name}</span>" for name in WEEKDAYS[lang][-1:] + WEEKDAYS[lang][:-1]
+    )
     out = []
     for (year, month), in_month in groupby(rows, lambda r: (r[0].year, r[0].month)):
-        name = MONTHS[lang][month - 1]
-        out.append(f"<section><h2>{name} <span>{year}</span></h2><ol>")
+        title = f"{MONTHS[lang][month - 1]} {year}"
+        out.append(f'<section id="m{year}-{month:02}"><h2>{title}</h2>')
+        out.append(f'<div class="week" aria-hidden="true">{weekdays}</div><ol>')
         for day, entries in groupby(in_month, lambda r: r[0]):
-            weekday = WEEKDAYS[lang][day.weekday()]
-            sunday = ' class="sunday"' if day.weekday() == 6 else ""
+            entries = list(entries)
+            kinds = [f"w{day.isoweekday() % 7}"]
+            if any(kind == "study" for _, kind, _ in entries):
+                kinds.append("has-study")
             out.append(
-                f'<li id="d{day}"{sunday}><time datetime="{day}">'
-                f"<b>{day.day}</b> {weekday}</time><div>"
+                f'<li id="d{day}" class="{" ".join(kinds)}"><time datetime="{day}">'
+                f"<b>{day.day}</b> <span>{WEEKDAYS[lang][day.weekday()]}</span></time>"
+                "<div>"
             )
             for _, kind, items in entries:
                 heading = f"<i>{TEXT[lang]['study']}</i>" if kind == "study" else ""
-                passages = "".join(item_html(item, lang) for item in items)
+                passages = "".join(f"<span>{item_html(i, lang)}</span>" for i in items)
                 out.append(f'<p class="{kind}">{heading}{passages}</p>')
             out.append("</div></li>")
         out.append("</ol></section>")
     return "\n".join(out)
+
+
+def bibles_html(lang: str) -> str:
+    """Buttons to choose the Bible that passages link to, if there is a choice."""
+    if len(BIBLES[lang]) == 1:
+        return ""
+    buttons = "".join(
+        f'<button data-bible="{name}">{label}</button>' for label, name in BIBLES[lang]
+    )
+    return f'<div class="choice">{buttons}</div>'
 
 
 def build(root: Path, year: int, url: str) -> None:
@@ -83,7 +99,7 @@ def build(root: Path, year: int, url: str) -> None:
             if plan.study(y, lang):
                 pdf.write(out / f"{y}-{lang}.pdf", y, lang)
                 prints.append(
-                    f'<a href="../{y}-{lang}.pdf">{TEXT[lang]["print"]} {y}</a>'
+                    f'<a href="../{y}-{lang}.pdf">{TEXT[lang]["print"]} {y} (PDF, A5)</a>'
                 )
         webcal = f"webcal://{url.split('://', 1)[-1]}/bible/{lang}.ics"
         google = "https://calendar.google.com/calendar/render?cid="
@@ -95,11 +111,12 @@ def build(root: Path, year: int, url: str) -> None:
             google=google + quote(webcal, safe=""),
             prints="".join(prints),
             languages="".join(
-                f'<a href="../{other}/" lang="{other}"'
+                f'<a class="menu" href="../{other}/" lang="{other}"'
                 f"{' aria-current="page"' if other == lang else ''}>{NAMES[other]}</a>"
                 for other in LANGS
             ),
-            days=days_html(plans, lang),
+            bibles=bibles_html(lang),
+            months=months_html(plans, lang),
         )
         (out / lang).mkdir()
         (out / lang / "index.html").write_text(text, encoding="utf-8")

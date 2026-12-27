@@ -21,70 +21,227 @@
   a:hover { color: var(--accent); text-decoration-color: currentColor }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
 
-  header { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: 1px solid var(--ink) }
-  header, main { padding-inline: clamp(.75rem, 3vw, 1.5rem) }
-  header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem }
-  nav { display: flex; align-items: center; gap: 1.1rem }
-  nav > a, button, summary { font: inherit; font-size: 1rem; line-height: 2.75rem; color: var(--accent); background: none; border: 0; padding: 0; text-decoration: none; cursor: pointer; white-space: nowrap }
-  nav > a:hover, button:hover, summary:hover { text-decoration: underline }
+  button, summary, select, .menu { font: inherit; font-size: 1rem; line-height: 1; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; text-decoration: none }
+  [hidden] { display: none !important }
+
+  header { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid var(--ink) }
+  header, main { padding-inline: clamp(.5rem, 2.5vw, 1.5rem) }
+  header > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.25rem }
+  nav, .choice, .move { display: flex; align-items: center }
+  nav { gap: 1.1rem }
+  nav > *, summary { min-height: 2.5rem; display: flex; align-items: center }
   nav a[aria-current] { color: var(--ink); font-weight: 600 }
+  .menu:hover, summary:hover, .plain:hover { text-decoration: underline }
   summary { list-style: none }
   summary::-webkit-details-marker { display: none }
   details { position: relative }
-  details div { position: absolute; right: 0; width: max-content; background: #fff; border: 1px solid var(--line); box-shadow: 0 6px 20px #0002; padding: .25rem 0 }
+  details div { position: absolute; right: 0; top: 100%; width: max-content; background: #fff; border: 1px solid var(--line); box-shadow: 0 6px 20px #0002; padding: .25rem 0 }
   details a { display: block; font-size: 1rem; line-height: 2.75rem; padding-inline: 1rem; text-decoration: none }
   details a:hover { background: var(--wash) }
 
-  h2 { font-size: 2.25rem; font-weight: 400; line-height: 1.1; padding: 2.25rem 0 .75rem }
-  h2 span { color: var(--soft) }
+  .move { gap: .25rem }
+  .move select { appearance: none; font-size: 1.75rem; line-height: 1.3; color: var(--ink); padding-inline: .25rem; border-radius: 4px }
+  .move option { font-size: 1rem }
+  .move select:hover, .move .arrow:hover { background: var(--wash) }
+  .arrow { font-size: 1.75rem; width: 2.5rem; height: 2.75rem; border-radius: 4px }
+  .arrow:disabled { color: var(--line); background: none; cursor: default }
+  .choices { display: flex; gap: .75rem; padding-block: .4rem }
+  .choice { border: 1px solid var(--accent); border-radius: 4px; overflow: hidden }
+  .choice button { padding: 0 .7rem; min-height: 2.1rem }
+  .choice button + button { border-left: 1px solid var(--accent) }
+  .choice button:not([aria-pressed=true]):hover { background: var(--wash) }
+  .choice [aria-pressed=true] { background: var(--accent); color: #fff }
+  h1 { font-size: 1.75rem; font-weight: 400; line-height: 2.75rem }
+
   ol { list-style: none; padding: 0 }
-  li { display: grid; grid-template-columns: 5.25rem 1fr; align-items: baseline; padding-block: .3rem }
-  li.sunday:not(:first-child) { border-top: 1px solid var(--line); margin-top: .5rem; padding-top: .8rem }
+  h2 { font-size: 1.75rem; font-weight: 400; padding: 1.5rem 0 .5rem }
   time { color: var(--soft); font-size: 1rem; white-space: nowrap }
-  time b { display: inline-block; width: 2.1rem; font-size: 1.5rem; font-weight: 400; color: var(--ink) }
-  p { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; max-width: 38rem }
-  small { font-size: .9em; font-variant-caps: all-small-caps; letter-spacing: .04em; color: var(--soft); white-space: nowrap; font-weight: 400 }
-  small a + a { margin-left: .25em }
+  time b { font-size: 1.5rem; font-weight: 400; color: var(--ink) }
+  .today time, .today time b { color: var(--accent); font-weight: 600 }
   .study { color: var(--accent); font-weight: 600 }
   .study i { font-weight: 400 }
   html:not([lang=en]) i { font-style: normal }
-  .today { background: var(--wash); box-shadow: 0 0 0 .4rem var(--wash) }
-  li.sunday.today:not(:first-child) { border-top-color: transparent }
-  .today time, .today time b { color: var(--accent) }
-  .today time b { font-weight: 600 }
+  .js section > h2, .js section:not(.on) { display: none }
+  .js main { padding-bottom: 1rem }
+
+  /* list, also what is shown without JavaScript */
+  .week { display: none }
+  li { display: grid; grid-template-columns: 5rem 1fr; align-items: baseline; padding-block: .3rem }
+  main:not(.month) li.w0:not(:first-child) { border-top: 1px solid var(--line); margin-top: .5rem; padding-top: .8rem }
+  li time b { display: inline-block; width: 2.1rem }
+  li p { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; max-width: 34rem }
+  li.today { background: var(--wash); box-shadow: 0 0 0 .4rem var(--wash) }
+  main:not(.month) li.w0.today:not(:first-child) { border-top-color: transparent }
+
+  /* month */
+  .month .week, .month ol { display: grid; grid-template-columns: repeat(7, 1fr) }
+  .month .week { font-size: .95rem; color: var(--soft); padding-block: .4rem .2rem }
+  .month ol { border-top: 1px solid var(--line) }
+  .month li { display: block; position: relative; border-block: 1px solid var(--line); margin-top: -1px; padding: .1rem 0 .4rem .4rem; box-shadow: none }
+  .month li:first-child { grid-column-start: var(--start) }
+  .month .week span { padding-left: .4rem }
+  .month li time span { display: none }
+  .month li time b { width: auto; font-size: 1.3rem; line-height: 1.35 }
+  .month li i { position: absolute; top: .45rem; right: .4rem; font-size: .9rem }
+  .month li p { display: block; font-size: 1rem; line-height: 1.25; letter-spacing: -.005em }
+  .month li p span { display: block }
+  .month li a { text-decoration-color: transparent }
+  .month li a:hover { text-decoration-color: currentColor }
+  .w1:first-child { --start: 2 } .w2:first-child { --start: 3 } .w3:first-child { --start: 4 }
+  .w4:first-child { --start: 5 } .w5:first-child { --start: 6 } .w6:first-child { --start: 7 }
+
+  /* on a phone, a month is numbers only, with the chosen day below */
+  @media (max-width: 43rem) {
+    nav { gap: .85rem }
+    nav > *, summary, button { font-size: .95rem }
+    .move, .choices { flex: 1 0 100% }
+    .move { gap: 0 }
+    .move select { font-size: 1.5rem }
+    .arrow { font-size: 1.75rem; width: 2.25rem }
+    .move .plain { margin-left: auto }
+    .choices { justify-content: space-between; gap: .5rem; padding-top: 0 }
+    .choice button { padding-inline: .5rem }
+    li { grid-template-columns: 4.75rem 1fr }
+    li p { grid-template-columns: 1fr }
+    .month ol { position: relative; margin-bottom: 8.5rem }
+    .month .week { text-align: center }
+    .month .week span { padding: 0 }
+    .month li { position: static; height: 2.9rem; padding: 0; text-align: center; cursor: pointer; background: none }
+    .month li time { display: block; line-height: 2.1rem }
+    .month li time b { width: 2.1rem; line-height: 2.1rem; font-size: 1.25rem; border-radius: 50% }
+    .month li.today time b { background: var(--wash) }
+    .month li.chosen time b { background: var(--accent); color: #fff }
+    .month li.has-study::after { content: ""; display: block; width: .35rem; height: .35rem; margin: .05rem auto 0; border-radius: 50%; background: var(--accent) }
+    .month li div { display: none; cursor: auto }
+    .month li.chosen div { display: block; position: absolute; top: 100%; inset-inline: 0; border-top: 1px solid var(--ink); padding: .75rem .4rem; text-align: left }
+    .month li p { font-size: 1.1875rem; line-height: 1.6 }
+    .month li p.reading { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem }
+    .month li p.study { display: flex; flex-wrap: wrap; gap: 0 .75rem }
+    .month li i { position: static; font-size: inherit; white-space: nowrap }
+    .month li a { text-decoration-color: #0004 }
+  }
+
+  /* study: only the study days, of every month that has one */
+  .js .only-study section.has-study { display: block; break-inside: avoid }
+  .js .only-study section > h2 { display: block; font-size: 1.25rem; padding: 1.1rem 0 .1rem }
+  .only-study { columns: 2 20rem; column-gap: 3rem }
+  .only-study li, .js .only-study li { display: none }
+  .js .only-study li.has-study { display: grid; grid-template-columns: 5rem 1fr; border: 0; margin: 0; padding-block: .1rem }
+  .only-study li time b { font-size: 1.1875rem }
+  .only-study .reading, .only-study i { display: none }
+  .only-study .study { display: block; color: inherit; font-weight: 400 }
+  .js .only-study li.coming { background: var(--wash); box-shadow: 0 0 0 .3rem var(--wash) }
+  .only-study li.coming .study { color: var(--accent); font-weight: 600 }
 </style>
 <header>
-  <nav>$languages</nav>
-  <nav>
-    <button id="today">$t_today</button>
-    $prints
-    <details>
-      <summary>$t_subscribe</summary>
-      <div>
-        <a href="$google">$t_google</a>
-        <a href="$webcal" target="_self">$t_apple</a>
-        <a href="../$lang.ics" download>$t_download</a>
+  <div>
+    <nav>$languages</nav>
+    <nav>
+      <details>
+        <summary>$t_more</summary>
+        <div>
+          $prints
+          <a href="$google">$t_google</a>
+          <a href="$webcal" target="_self">$t_apple</a>
+          <a href="../$lang.ics" download>$t_download</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+  <div id="controls" hidden>
+    <div class="move" id="move">
+      <button class="arrow" id="previous" aria-label="$t_previous">‹</button>
+      <select id="go" aria-label="$t_go"></select>
+      <button class="arrow" id="next" aria-label="$t_next">›</button>
+      <button class="plain" id="today">$t_today</button>
+    </div>
+    <h1 id="study-title" hidden>$t_study</h1>
+    <div class="choices">
+      $bibles
+      <div class="choice">
+        <button data-view="month">$t_month</button>
+        <button data-view="list">$t_list</button>
+        <button data-view="study">$t_study</button>
       </div>
-    </details>
-  </nav>
+    </div>
+  </div>
 </header>
 <main>
-$days
+$months
 </main>
 <script>
-  // open other sites and the prints outside the frame this page is embedded in
-  for (const a of document.querySelectorAll('a[href^="https:"], a[href$$=".pdf"]')) { a.target = "_blank"; a.rel = "noopener" }
+  const $$ = id => document.getElementById(id), all = selector => [...document.querySelectorAll(selector)];
+  const main = document.querySelector("main"), sections = all("section"), select = $$("go");
   // today at the church, whatever the visitor's time zone
   const date = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-  const today = document.getElementById("d" + date);
-  // scroll this page only: scrollIntoView would also move the page around the frame
-  const show = () => today && window.scrollTo(0, today.offsetTop - document.querySelector("header").offsetHeight - 7);
+  const today = $$("d" + date), thisMonth = date.slice(0, 7);
+  let view = "month", month;
+
+  function show(newView, newMonth, toToday) {
+    view = newView;
+    month = sections.some(s => s.id == "m" + newMonth) ? newMonth : sections[0].id.slice(1);
+    main.className = view == "study" ? "only-study" : view;
+    for (const s of sections) s.classList.toggle("on", view != "study" && s.id == "m" + month);
+    for (const b of all("[data-view]")) b.ariaPressed = b.dataset.view == view;
+    $$("move").hidden = view == "study";
+    $$("study-title").hidden = view != "study";
+    select.value = month;
+    $$("previous").disabled = month == sections[0].id.slice(1);
+    $$("next").disabled = month == sections.at(-1).id.slice(1);
+    // the address keeps the view, for a reload and for the other languages
+    const hash = "#" + view + "/" + month;
+    history.replaceState(null, "", hash);
+    for (const a of all("nav a[lang]")) a.hash = hash;
+    choose(month == thisMonth && today || all("#m" + month + " li")[0]);
+    // scroll this page only: scrollIntoView would also move the page around the frame
+    scrollTo(0, 0);
+    const target = view == "study" ? document.querySelector(".coming") : toToday && view == "list" && month == thisMonth && today;
+    const place = target && target.getBoundingClientRect();
+    if (place && place.bottom > innerHeight) scrollTo(0, place.top - document.querySelector("header").offsetHeight - 8);
+  }
+  function choose(day) {
+    for (const li of all(".chosen")) li.classList.remove("chosen");
+    day.classList.add("chosen");
+  }
+  function move(by) {
+    show(view, sections[sections.findIndex(s => s.id == "m" + month) + by].id.slice(1));
+  }
+  function read(bible) {
+    for (const a of all("main a")) a.href = a.href.replace(/(biblia\.com\/bible\/)\w+/, "$$1" + bible);
+    for (const b of all("[data-bible]")) b.ariaPressed = b.dataset.bible == bible;
+  }
+
+  document.documentElement.classList.add("js");
+  $$("controls").hidden = false;
   today?.classList.add("today");
-  document.getElementById("today").addEventListener("click", show);
-  show();
-  document.fonts.ready.then(show);
+  all("li.has-study").find(li => li.id.slice(1) >= date)?.classList.add("coming");
+  for (const s of sections) {
+    select.add(new Option(s.querySelector("h2").textContent, s.id.slice(1)));
+    if (s.querySelector(".has-study")) s.classList.add("has-study");
+  }
+  // open other sites and the prints outside the frame this page is embedded in
+  for (const a of all('a[href^="https:"], a[href$$=".pdf"]')) { a.target = "_blank"; a.rel = "noopener" }
+
+  for (const b of all("[data-view]")) b.onclick = () => show(b.dataset.view, month, true);
+  select.onchange = () => show(view, select.value);
+  $$("previous").onclick = () => move(-1);
+  $$("next").onclick = () => move(1);
+  $$("today").onclick = () => show(view, thisMonth, true);
+  main.addEventListener("click", event => {
+    const day = event.target.closest("li");
+    if (day && view == "month") choose(day);
+  });
+  // storage can be blocked in a frame: then the choice of Bible lasts until the page closes
+  let saved;
+  try { saved = localStorage.bible } catch {}
+  const bibles = all("[data-bible]");
+  for (const b of bibles) b.onclick = () => { read(b.dataset.bible); try { localStorage.bible = b.dataset.bible } catch {} };
+  if (bibles.length) read(bibles.some(b => b.dataset.bible == saved) ? saved : bibles[0].dataset.bible);
   // close the menu on a click elsewhere
   const menu = document.querySelector("details");
   document.addEventListener("click", event => { if (!menu.contains(event.target)) menu.open = false });
+
+  const [, hashView, hashMonth] = location.hash.match(/^#(month|list|study)\/(\d{4}-\d{2})$$/) ?? [];
+  show(hashView ?? "month", hashMonth ?? thisMonth, true);
 </script>
 </html>

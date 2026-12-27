@@ -5,7 +5,7 @@ The Bible reading and Bible study plans of
 Chinese and Simplified Chinese. The plans are text files. A small Python package
 turns them into:
 
-- a web page: [English](https://sf-ca.github.io/bible/en/),
+- a web page with a month, a list and a Bible study view: [English](https://sf-ca.github.io/bible/en/),
   [繁體](https://sf-ca.github.io/bible/zh-Hant/),
   [简体](https://sf-ca.github.io/bible/zh-Hans/)
 - a calendar to print, one month to an A5 page
@@ -17,7 +17,7 @@ Every push to `main` publishes the site.
 
 ```html
 <iframe src="https://sf-ca.github.io/bible/zh-Hant/" title="聖經進度 Bible Plan"
-  style="width:100%;height:600px;border:0"></iframe>
+  style="width:100%;height:740px;border:0"></iframe>
 ```
 
 ## A new year

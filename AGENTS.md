@@ -32,6 +32,9 @@ page), `fonts/`, `cli.py`.
   change only if a plan, abbreviation or link is changed on purpose; then update
   them.
 - A year can be printed from the page only once it has a study plan.
+- The month, list and study views are the same HTML, shown differently by the
+  style sheet. The tests do not click: after a change to `page.html`, try every
+  view in a browser, inside an iframe, at about 300 and 1000 pixels wide.
 - If a test reports a missing character, run `pixi run fonts`.
 - "Today" on the page is the date in San Francisco, not the visitor's.
 - GitHub stops the monthly schedule after 60 days without activity in a public
