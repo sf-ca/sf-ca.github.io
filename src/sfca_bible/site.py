@@ -10,7 +10,7 @@ from string import Template
 from urllib.parse import quote
 
 from . import LANGS, ics, pdf, plan
-from .bible import BIBLES, Review
+from .bible import FIRST, Review, versions
 from .fonts import FONTS
 from .plan import Item
 from .text import MONTHS, NAMES, TEXT, WEEKDAYS
@@ -89,13 +89,23 @@ def year_html(year: int, lang: str) -> str:
 
 
 def bibles_html(lang: str) -> str:
-    """Buttons to choose the Bible that passages link to, if there is a choice."""
-    if len(BIBLES[lang]) == 1:
+    """A menu of the Bibles that passages can link to, for English.
+
+    Chinese has one Bible in each script; `scripts/update_bibles.py` tells of more.
+    """
+    if lang != "en":
         return ""
-    buttons = "".join(
-        f'<button data-bible="{name}">{label}</button>' for label, name in BIBLES[lang]
+    options = [
+        f'<option value="{row["stem"]}" data-label="{escape(row["label"])}">'
+        f"{escape(row['label'])} – {escape(row['title'])}</option>"
+        for row in versions(lang)
+    ]
+    options.insert(len(FIRST), "<hr>")
+    return (
+        '<label class="pick"><span id="bible-label"></span>'
+        f'<select id="bible" aria-label="{TEXT[lang]["version"]}">'
+        f"{''.join(options)}</select></label>"
     )
-    return f'<div class="choice">{buttons}</div>'
 
 
 def build(root: Path, year: int, url: str) -> None:

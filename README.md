@@ -12,6 +12,9 @@ turns them into:
 - the Bible study schedule to print, on one A5 page, in black only
 - a calendar feed (`.ics`) to subscribe to
 
+English readers can choose which Bible the passages link to. The list comes from
+[biblia.com](https://biblia.com/bible/) each time the site is published.
+
 Every push to `main` publishes the site.
 
 ## Embed the page
@@ -60,6 +63,7 @@ pixi run test
 | `data/reading/{ot,nt,psalms}.txt` | the reading plans at their shortest: 365, 260 and 104 days |
 | `data/reading/splits.csv` | which reading to split in two when a year has more days |
 | `data/study/` | the study plan of each year, and what its printed sheet adds |
+| `data/bibles.csv` | the Bibles on biblia.com, and their names in its links; `pixi run bibles` refreshes it |
 | `data/books.csv` | book names, abbreviations, [biblia.com](https://biblia.com) names, and verses in each chapter |
 
 The fonts are subsets of EB Garamond and Noto Serif, under the SIL Open Font

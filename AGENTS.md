@@ -36,6 +36,11 @@ page), `fonts/`, `cli.py`.
 - The month, list and study views are the same HTML, shown differently by the
   style sheet. The tests do not click: after a change to `page.html`, try every
   view in a browser, inside an iframe, at about 300 and 1000 pixels wide.
+- `pixi run bibles` makes one request to biblia.com. Do not crawl further: it soon
+  answers "429 Too Many Requests". The calendar feeds link to NKJV and ESV only, on
+  purpose.
+- The workflow opens an issue if biblia.com lists a second Chinese Bible; the page
+  offers no choice in Chinese until then.
 - If a test reports a missing character, run `pixi run fonts`.
 - "Today" on the page is the date in San Francisco, not the visitor's.
 - GitHub stops the monthly schedule after 60 days without activity in a public

@@ -45,6 +45,7 @@ pdf = { cmd = "sfca-bible pdf", description = "Write a year's A5 prints, the cal
 site = { cmd = "sfca-bible site", description = "Write the web page and its calendar feeds to build/site (args: [--year YEAR])" }
 serve = { cmd = "python -m http.server --directory build/site 8000", depends-on = ["site"], description = "Preview the web page at http://localhost:8000/bible/en/" }
 fonts = { cmd = "python scripts/build_fonts.py", description = "Rebuild the font subsets, when the tests report a missing character" }
+bibles = { cmd = "python scripts/update_bibles.py", description = "Refresh the Bible versions to choose from, from biblia.com" }
 test = { cmd = "pytest -q", description = "Run the tests" }
 fmt = { cmd = "ruff check --fix . && ruff format .", description = "Lint and format the code" }
 lint = { cmd = "ruff check . && ruff format --check .", description = "Check the code without changing it" }

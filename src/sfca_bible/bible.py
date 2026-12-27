@@ -8,12 +8,15 @@ from functools import cache
 from . import DATA, LANGS
 
 BIBLIA = "https://biblia.com/bible"
-#: Bibles to link to, as (label, biblia.com name). One Bible needs no label.
+#: Bibles that calendar events link to, as (label, biblia.com name). The page links
+#: to the first, and offers every one in `versions`. One Bible needs no label.
 BIBLES = {
     "en": [("NKJV", "nkjv"), ("ESV", "esv")],
     "zh-Hant": [("", "hlybbltrdshndtn")],
     "zh-Hans": [("", "hlybblsmpshndtn")],
 }
+#: English Bibles to offer first, in this order. The others are alphabetical.
+FIRST = ["NKJV", "ESV", "NASB95", "LSB"]
 REVIEW = {"en": "Review", "zh-Hant": "溫習", "zh-Hans": "温习"}
 
 #: 1 | 1-4 | 1:1-56 | 1:57-2:20
@@ -41,6 +44,19 @@ def books() -> dict[str, Book]:
             )
             for row in csv.DictReader(f)
         }
+
+
+def versions(lang: str) -> list[dict[str, str]]:
+    """Bibles on biblia.com, with `label`, `title` and `stem`, its name in links."""
+    with open(DATA / "bibles.csv", encoding="utf-8", newline="") as f:
+        rows = [row for row in csv.DictReader(f) if row["lang"] == lang]
+
+    def key(row: dict[str, str]) -> tuple[int, str]:
+        label = row["label"]
+        first = FIRST.index(label) if label in FIRST else len(FIRST)
+        return first, label.casefold()
+
+    return sorted(rows, key=key)
 
 
 @dataclass(frozen=True)

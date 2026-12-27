@@ -68,6 +68,7 @@ TEXT = {
         "go": "Go to month",
         "today": "Today",
         "schedule": "Bible Study Schedule",
+        "version": "Bible version",
         "bible": "NKJV",
         "print": "Print",
         "calendar": "Calendar",
