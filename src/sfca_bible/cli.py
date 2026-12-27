@@ -32,8 +32,12 @@ def write_ics(args: argparse.Namespace) -> int:
 def write_pdf(args: argparse.Namespace) -> int:
     for lang in LANGS:
         path = args.out / f"{args.year}-{lang}.pdf"
-        pdf.write(path, args.year, lang)
+        pdf.write_calendar(path, args.year, lang)
         print(path)
+        if plan.study(args.year, lang):
+            path = args.out / f"{args.year}-bible-study-{lang}.pdf"
+            pdf.write_study(path, args.year, lang)
+            print(path)
     return 0
 
 
@@ -70,7 +74,9 @@ def main() -> int:
     command.add_argument("--out", type=Path, default=Path("build/ics"))
     command.set_defaults(run=write_ics)
 
-    command = commands.add_parser("pdf", help="write a year's calendars to print")
+    command = commands.add_parser(
+        "pdf", help="write a year's calendar and study plan to print"
+    )
     command.add_argument("year", type=int)
     command.add_argument("--out", type=Path, default=Path("build/pdf"))
     command.set_defaults(run=write_pdf)

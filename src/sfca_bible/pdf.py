@@ -1,4 +1,4 @@
-"""A calendar to print, one month to an A5 page, set with Typst."""
+"""Prints on A5 paper, set with Typst: a calendar, and the study plan on one page."""
 
 import calendar
 import json
@@ -36,7 +36,7 @@ def passages(items: list[plan.Item]) -> list[Passage]:
     return [passage for passage in found if passage]
 
 
-def content(year: int, lang: str) -> dict:
+def calendar_content(year: int, lang: str) -> dict:
     """Everything `calendar.typ` shows. Weeks start on Sunday."""
     reading, study = dict(plan.reading(year)), dict(plan.study(year, lang))
     months = []
@@ -79,17 +79,58 @@ def content(year: int, lang: str) -> dict:
     }
 
 
-def write(path: Path, year: int, lang: str) -> None:
+def study_content(year: int, lang: str) -> dict:
+    """Everything `study.typ` shows."""
+    days = [(day, item) for day, items in plan.study(year, lang) for item in items]
+    extra = plan.sheet(year, lang)
+    return {
+        "year": year,
+        "title": TEXT[lang]["schedule"],
+        "church": TEXT[lang]["church"],
+        "bible": TEXT[lang]["bible"],
+        "months": [
+            {
+                "name": name[:3],  # Jan, or up to 十二月
+                "days": [
+                    {
+                        "day": day.day,
+                        "title": item.title(lang),
+                        "review": isinstance(item, Review),
+                    }
+                    for day, item in days
+                    if day.month == month
+                ],
+            }
+            for month, name in enumerate(MONTHS[lang], 1)
+        ],
+        **TYPESETTING[lang],
+        **extra,
+        "verses": [
+            {"title": passage.title(lang), "text": text}
+            for passage, text in extra["verses"]
+        ],
+    }
+
+
+def write_calendar(path: Path, year: int, lang: str) -> None:
+    typeset(path, "calendar.typ", calendar_content(year, lang))
+
+
+def write_study(path: Path, year: int, lang: str) -> None:
+    typeset(path, "study.typ", study_content(year, lang))
+
+
+def typeset(path: Path, name: str, content: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory() as directory:
         root = Path(directory)
-        source = root / "calendar.typ"
-        template = files("sfca_bible").joinpath("calendar.typ")
+        source = root / name
+        template = files("sfca_bible").joinpath(name)
         source.write_text(template.read_text(encoding="utf-8"), encoding="utf-8")
-        data = json.dumps(content(year, lang), ensure_ascii=False)
+        data = json.dumps(content, ensure_ascii=False)
         (root / "data.json").write_text(data, encoding="utf-8")
         # the same file on every run and every computer
-        created = int(datetime(year, 1, 1, tzinfo=UTC).timestamp())
+        created = int(datetime(content["year"], 1, 1, tzinfo=UTC).timestamp())
         subprocess.run(
             ["typst", "compile", "--input=data=data.json", "--ignore-system-fonts"]
             + [f"--font-path={FONTS}", f"--creation-timestamp={created}"]

@@ -1,0 +1,20 @@
+# What the printed Bible study sheet of 2027 adds to the plan.
+# Asterisks mark the words to stress. Never add a meeting ID or a passcode.
+
+[en]
+meeting = "Fridays at 8 pm, on Zoom"
+[en.verses]
+"Deuteronomy 7:7-8" = "The LORD did not set His love on you nor choose you because you were more in number than any other people, for you were the least of all peoples; but *because the LORD loves you, and because He would keep the oath which He swore to your fathers,* the LORD has brought you out with a mighty hand, and redeemed you from the house of bondage, from the hand of Pharaoh king of Egypt."
+"Deuteronomy 10:12-13" = "And now, Israel, what does the LORD your God require of you, but to fear the LORD your God, *to walk in all His ways and to love Him,* to serve the LORD your God with all your heart and with all your soul, *and to keep the commandments of the LORD and His statutes* which I command you today for your good?"
+
+[zh-Hant]
+meeting = "星期六晚上七時三十分，Zoom 網上聚會"
+[zh-Hant.verses]
+"Deuteronomy 7:7-8" = "*耶和華專愛你們，揀選你們，*並非因你們的人數多於別民，原來你們的人數在萬民中是最少的。*只因耶和華愛你們，又因要守他向你們列祖所起的誓，*就用大能的手領你們出來，從為奴之家救贖你們脫離埃及王法老的手。"
+"Deuteronomy 10:12-13" = "以色列啊，現在耶和華—你神向你所要的是甚麼呢？*只要你敬畏耶和華—你的神，遵行他的道，愛他，盡心、盡性事奉他，遵守他的誡命律例，*就是我今日所吩咐你的，為要叫你得福。"
+
+[zh-Hans]
+meeting = "星期六晚上七时三十分，Zoom 网上聚会"
+[zh-Hans.verses]
+"Deuteronomy 7:7-8" = "*耶和华专爱你们，拣选你们，*并非因你们的人数多于别民，原来你们的人数在万民中是最少的。*只因耶和华爱你们，又因要守他向你们列祖所起的誓，*就用大能的手领你们出来，从为奴之家救赎你们脱离埃及王法老的手。"
+"Deuteronomy 10:12-13" = "以色列啊，现在耶和华—你神向你所要的是什么呢？*只要你敬畏耶和华—你的神，遵行他的道，爱他，尽心、尽性事奉他，遵守他的诫命律例，*就是我今日所吩咐你的，为要叫你得福。"

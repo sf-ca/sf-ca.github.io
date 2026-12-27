@@ -9,6 +9,7 @@ Bible study is weekly and has its own plan for each year.
 """
 
 import csv
+import tomllib
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -68,3 +69,13 @@ def study(year: int, lang: str) -> list[Day]:
     start = date(year, 1, 1)
     first = start + timedelta((STUDY_WEEKDAY[lang] - start.weekday()) % 7)
     return [(first + timedelta(weeks=i), [p]) for i, p in enumerate(load(path))]
+
+
+def sheet(year: int, lang: str) -> dict:
+    """What `<year>.toml` adds to the printed study plan: `meeting` and `verses`."""
+    path = DATA / "study" / f"{year}.toml"
+    if not path.exists():
+        return {"verses": []}
+    extra = tomllib.loads(path.read_text(encoding="utf-8")).get(lang, {})
+    verses = [(Passage.parse(ref), text) for ref, text in extra["verses"].items()]
+    return {**extra, "verses": verses}

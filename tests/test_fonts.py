@@ -1,7 +1,7 @@
 import pytest
 from fontTools.ttLib import TTFont
 
-from sfca_bible import ics
+from sfca_bible import ics, plan
 from sfca_bible.bible import REVIEW, books
 from sfca_bible.fonts import FONTS, characters
 from sfca_bible.text import MONTHS, NAMES, TEXT, WEEKDAYS
@@ -12,6 +12,8 @@ def chinese(lang: str) -> set[str]:
     words += [*MONTHS[lang], *WEEKDAYS[lang]]
     words += [titles[lang] for titles in ics.TITLES.values()]
     words += [book.name[lang] for book in books().values()]
+    sheet = plan.sheet(2027, lang)
+    words += [sheet["meeting"], *(text for _, text in sheet["verses"])]
     return {c for c in "".join(words) if ord(c) >= 0x3000}
 
 
