@@ -18,5 +18,6 @@ def test_site(tmp_path):
         # every file the page refers to exists; only 2027 has a study plan
         files = re.findall(r'(?:href="|url\()(\.\./[^")]+)', page)
         assert f"../2027-{lang}.pdf" in files
+        assert files.count(f"../2027-bible-study-{lang}.pdf") == 2
         assert not any("2026" in name for name in files)
         assert all((root / "bible" / lang / name).exists() for name in files)

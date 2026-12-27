@@ -17,7 +17,8 @@ Read [README.md](README.md) first. This repository is public, and a push to
 
 `src/sfca_bible/`: `bible.py` (books, passages, reviews), `plan.py` (what falls
 on which day), `text.py` (words in each language), `ics.py` (calendar files),
-`pdf.py` and `calendar.typ` (print, with Typst), `site.py` and `page.html` (web
+`pdf.py` with `calendar.typ` and
+`study.typ` (prints, with Typst), `site.py` and `page.html` (web
 page), `fonts/`, `cli.py`.
 
 ## Facts that are easy to get wrong

@@ -41,7 +41,7 @@ sfca-bible = { path = ".", editable = true }
 [tool.pixi.tasks]
 check = { cmd = "sfca-bible check", description = "Validate a year's plans before publishing (args: YEAR)" }
 ics = { cmd = "sfca-bible ics", description = "Write a year's calendar files to build/ics/YEAR (args: YEAR)" }
-pdf = { cmd = "sfca-bible pdf", description = "Write a year's calendars to print, a month to an A5 page, to build/pdf (args: YEAR)" }
+pdf = { cmd = "sfca-bible pdf", description = "Write a year's A5 prints, the calendar and the one-page study schedule, to build/pdf (args: YEAR)" }
 site = { cmd = "sfca-bible site", description = "Write the web page and its calendar feeds to build/site (args: [--year YEAR])" }
 serve = { cmd = "python -m http.server --directory build/site 8000", depends-on = ["site"], description = "Preview the web page at http://localhost:8000/bible/en/" }
 fonts = { cmd = "python scripts/build_fonts.py", description = "Rebuild the font subsets, when the tests report a missing character" }

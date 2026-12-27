@@ -94,13 +94,20 @@ def build(root: Path, year: int, url: str) -> None:
         }
         title = ics.TITLES["all"][lang]
         (out / f"{lang}.ics").write_bytes(ics.calendar(title, plans, lang))
-        prints = []
+        prints, sheets = [], []
         for y in years:
             if plan.study(y, lang):
-                pdf.write(out / f"{y}-{lang}.pdf", y, lang)
-                prints.append(
-                    f'<a href="../{y}-{lang}.pdf">{TEXT[lang]["print"]} {y} (PDF, A5)</a>'
-                )
+                study, months = f"{y}-bible-study-{lang}.pdf", f"{y}-{lang}.pdf"
+                pdf.write_study(out / study, y, lang)
+                pdf.write_calendar(out / months, y, lang)
+                words = TEXT[lang]
+                for name, what, size in (
+                    (study, words["study"], words["page"]),
+                    (months, words["calendar"], words["pages"]),
+                ):
+                    label = f"{words['print']} {y} {what} <small>{size}</small>"
+                    prints.append(f'<a href="../{name}">{label}</a>')
+                sheets.append(f'<a href="../{study}">{words["print"]} {y}</a>')
         webcal = f"webcal://{url.split('://', 1)[-1]}/bible/{lang}.ics"
         google = "https://calendar.google.com/calendar/render?cid="
         text = Template(page).substitute(
@@ -110,6 +117,7 @@ def build(root: Path, year: int, url: str) -> None:
             webcal=webcal,
             google=google + quote(webcal, safe=""),
             prints="".join(prints),
+            sheets="".join(sheets),
             languages="".join(
                 f'<a class="menu" href="../{other}/" lang="{other}"'
                 f"{' aria-current="page"' if other == lang else ''}>{NAMES[other]}</a>"

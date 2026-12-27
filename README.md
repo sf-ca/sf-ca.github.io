@@ -9,6 +9,7 @@ turns them into:
   [繁體](https://sf-ca.github.io/bible/zh-Hant/),
   [简体](https://sf-ca.github.io/bible/zh-Hans/)
 - a calendar to print, one month to an A5 page
+- the Bible study schedule to print, on one A5 page, in black only
 - a calendar feed (`.ics`) to subscribe to
 
 Every push to `main` publishes the site.
@@ -33,8 +34,11 @@ Every push to `main` publishes the site.
    ```
 
 2. If the Chinese plan differs, add `data/study/<year>-zh.txt`.
-3. Run `pixi run check <year>`. It rejects passages that do not exist.
-4. Push to `main`.
+3. Optionally add `data/study/<year>.toml`, with the meeting time and the verses to
+   print under the study schedule. Copy the last one. Never add a meeting ID or a
+   passcode.
+4. Run `pixi run check <year>`. It rejects passages that do not exist.
+5. Push to `main`.
 
 Bible reading needs nothing: it repeats every year and adapts to the number of
 weekdays.
@@ -46,7 +50,7 @@ description. The main ones:
 
 ```sh
 pixi run serve       # preview the site on this computer
-pixi run pdf 2027    # write build/pdf/2027-*.pdf
+pixi run pdf 2027    # write build/pdf/2027-*.pdf, calendars and study schedules
 pixi run ics 2027    # write build/ics/2027/*.ics
 pixi run test
 ```
@@ -55,7 +59,7 @@ pixi run test
 |---|---|
 | `data/reading/{ot,nt,psalms}.txt` | the reading plans at their shortest: 365, 260 and 104 days |
 | `data/reading/splits.csv` | which reading to split in two when a year has more days |
-| `data/study/` | the study plan of each year |
+| `data/study/` | the study plan of each year, and what its printed sheet adds |
 | `data/books.csv` | book names, abbreviations, [biblia.com](https://biblia.com) names, and verses in each chapter |
 
 The fonts are subsets of EB Garamond and Noto Serif, under the SIL Open Font
