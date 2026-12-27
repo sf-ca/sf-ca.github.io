@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="$lang">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title</title>
+<style>
+  @font-face { font-family: Garamond; src: url(../fonts/EBGaramond-Regular.woff2) }
+  @font-face { font-family: Garamond; font-weight: 600; src: url(../fonts/EBGaramond-SemiBold.woff2) }
+  @font-face { font-family: Garamond; font-style: italic; src: url(../fonts/EBGaramond-Italic.woff2) }
+  @font-face { font-family: SerifTC; src: url(../fonts/NotoSerifTC-Regular.woff2) }
+  @font-face { font-family: SerifTC; font-weight: 600; src: url(../fonts/NotoSerifTC-SemiBold.woff2) }
+  @font-face { font-family: SerifSC; src: url(../fonts/NotoSerifSC-Regular.woff2) }
+  @font-face { font-family: SerifSC; font-weight: 600; src: url(../fonts/NotoSerifSC-SemiBold.woff2) }
+  :root { color-scheme: light; --accent: #1b6b6e; --ink: #1c1c1a; --soft: #62625c; --line: #d8d8d2; --wash: #eef5f4 }
+  * { box-sizing: border-box; margin: 0; min-width: 0 }
+  body { font: 1.1875rem/1.45 Garamond, SerifTC, serif; color: var(--ink); background: #fff; font-variant-numeric: lining-nums }
+  :lang(zh-Hans) { font-family: Garamond, SerifSC, serif }
+  :lang(zh-Hant) { font-family: Garamond, SerifTC, serif }
+  html:not([lang=en]) body { font-size: 1.0625rem }
+  a { color: inherit; text-decoration: underline; text-decoration-color: #0004; text-decoration-thickness: 1px; text-underline-offset: .2em }
+  a:hover { color: var(--accent); text-decoration-color: currentColor }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+
+  header { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: 1px solid var(--ink) }
+  header, main { padding-inline: clamp(.75rem, 3vw, 1.5rem) }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem }
+  nav { display: flex; align-items: center; gap: 1.1rem }
+  nav > a, button, summary { font: inherit; font-size: 1rem; line-height: 2.75rem; color: var(--accent); background: none; border: 0; padding: 0; text-decoration: none; cursor: pointer; white-space: nowrap }
+  nav > a:hover, button:hover, summary:hover { text-decoration: underline }
+  nav a[aria-current] { color: var(--ink); font-weight: 600 }
+  summary { list-style: none }
+  summary::-webkit-details-marker { display: none }
+  details { position: relative }
+  details div { position: absolute; right: 0; width: max-content; background: #fff; border: 1px solid var(--line); box-shadow: 0 6px 20px #0002; padding: .25rem 0 }
+  details a { display: block; font-size: 1rem; line-height: 2.75rem; padding-inline: 1rem; text-decoration: none }
+  details a:hover { background: var(--wash) }
+
+  h2 { font-size: 2.25rem; font-weight: 400; line-height: 1.1; padding: 2.25rem 0 .75rem }
+  h2 span { color: var(--soft) }
+  ol { list-style: none; padding: 0 }
+  li { display: grid; grid-template-columns: 5.25rem 1fr; align-items: baseline; padding-block: .3rem }
+  li.sunday:not(:first-child) { border-top: 1px solid var(--line); margin-top: .5rem; padding-top: .8rem }
+  time { color: var(--soft); font-size: 1rem; white-space: nowrap }
+  time b { display: inline-block; width: 2.1rem; font-size: 1.5rem; font-weight: 400; color: var(--ink) }
+  p { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; max-width: 38rem }
+  small { font-size: .9em; font-variant-caps: all-small-caps; letter-spacing: .04em; color: var(--soft); white-space: nowrap; font-weight: 400 }
+  small a + a { margin-left: .25em }
+  .study { color: var(--accent); font-weight: 600 }
+  .study i { font-weight: 400 }
+  html:not([lang=en]) i { font-style: normal }
+  .today { background: var(--wash); box-shadow: 0 0 0 .4rem var(--wash) }
+  li.sunday.today:not(:first-child) { border-top-color: transparent }
+  .today time, .today time b { color: var(--accent) }
+  .today time b { font-weight: 600 }
+</style>
+<header>
+  <nav>$languages</nav>
+  <nav>
+    <button id="today">$t_today</button>
+    $prints
+    <details>
+      <summary>$t_subscribe</summary>
+      <div>
+        <a href="$google">$t_google</a>
+        <a href="$webcal" target="_self">$t_apple</a>
+        <a href="../$lang.ics" download>$t_download</a>
+      </div>
+    </details>
+  </nav>
+</header>
+<main>
+$days
+</main>
+<script>
+  // open other sites and the prints outside the frame this page is embedded in
+  for (const a of document.querySelectorAll('a[href^="https:"], a[href$$=".pdf"]')) { a.target = "_blank"; a.rel = "noopener" }
+  // today at the church, whatever the visitor's time zone
+  const date = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const today = document.getElementById("d" + date);
+  // scroll this page only: scrollIntoView would also move the page around the frame
+  const show = () => today && window.scrollTo(0, today.offsetTop - document.querySelector("header").offsetHeight - 7);
+  today?.classList.add("today");
+  document.getElementById("today").addEventListener("click", show);
+  show();
+  document.fonts.ready.then(show);
+  // close the menu on a click elsewhere
+  const menu = document.querySelector("details");
+  document.addEventListener("click", event => { if (!menu.contains(event.target)) menu.open = false });
+</script>
+</html>

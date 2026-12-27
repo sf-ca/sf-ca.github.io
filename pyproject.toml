@@ -1,0 +1,50 @@
+[project]
+name = "sfca-bible"
+version = "0.1.0"
+description = "Bible reading and Bible study plans of San Francisco Church Assembly"
+requires-python = ">=3.12"
+dependencies = ["icalendar>=6"]
+
+[project.scripts]
+sfca-bible = "sfca_bible.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sfca_bible"]
+
+[tool.ruff.lint]
+extend-select = ["I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.pixi.workspace]
+name = "sf-ca.github.io"
+channels = ["conda-forge"]
+platforms = ["linux-64", "linux-aarch64", "osx-arm64"]
+
+[tool.pixi.dependencies]
+python = "3.13.*"
+fonttools = "*"
+brotli-python = "*"
+icalendar = ">=6"
+pytest = "*"
+ruff = "*"
+typst = "*"
+
+[tool.pixi.pypi-dependencies]
+sfca-bible = { path = ".", editable = true }
+
+[tool.pixi.tasks]
+check = { cmd = "sfca-bible check", description = "Validate a year's plans before publishing (args: YEAR)" }
+ics = { cmd = "sfca-bible ics", description = "Write a year's calendar files to build/ics/YEAR (args: YEAR)" }
+pdf = { cmd = "sfca-bible pdf", description = "Write a year's calendars to print, a month to an A5 page, to build/pdf (args: YEAR)" }
+site = { cmd = "sfca-bible site", description = "Write the web page and its calendar feeds to build/site (args: [--year YEAR])" }
+serve = { cmd = "python -m http.server --directory build/site 8000", depends-on = ["site"], description = "Preview the web page at http://localhost:8000/bible/en/" }
+fonts = { cmd = "python scripts/build_fonts.py", description = "Rebuild the font subsets, when the tests report a missing character" }
+test = { cmd = "pytest -q", description = "Run the tests" }
+fmt = { cmd = "ruff check --fix . && ruff format .", description = "Lint and format the code" }
+lint = { cmd = "ruff check . && ruff format --check .", description = "Check the code without changing it" }
