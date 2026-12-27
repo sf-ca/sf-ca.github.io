@@ -14,6 +14,11 @@ def test_site(tmp_path):
         assert page.count("<section id=") == 24
         assert page.count('<p class="study">') == (53 if lang == "en" else 52)
         assert page.count('has-study"><time') == page.count('<p class="study">')
+        assert page.count('data-short="') == 24
+        # the verses of 2027, without the marks used in the data
+        verses = page[page.index("<aside") : page.index("</aside>")]
+        assert (page.count("<aside"), verses.count("<blockquote>")) == (1, 2)
+        assert verses.count("<strong>") >= 2 and "*" not in verses
         assert f"cid=webcal%3A%2F%2Fexample.org%2Fbible%2F{lang}.ics" in page
         # every file the page refers to exists; only 2027 has a study plan
         files = re.findall(r'(?:href="|url\()(\.\./[^")]+)', page)

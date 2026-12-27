@@ -125,17 +125,43 @@
     .month li a { text-decoration-color: #0004 }
   }
 
-  /* study: only the study days, of every month that has one */
-  .js .only-study section.has-study { display: block; break-inside: avoid }
-  .js .only-study section > h2 { display: block; font-size: 1.25rem; padding: 1.1rem 0 .1rem }
-  .only-study { columns: 2 20rem; column-gap: 3rem }
-  .only-study li, .js .only-study li { display: none }
-  .js .only-study li.has-study { display: grid; grid-template-columns: 5rem 1fr; border: 0; margin: 0; padding-block: .1rem }
-  .only-study li time b { font-size: 1.1875rem }
-  .only-study .reading, .only-study i { display: none }
+  /* study: only the study days, laid out as on the printed schedule */
+  .meeting { display: none }
+  .only-study .year:not(.has-study), .only-study li, .js .only-study li { display: none }
+  .only-study .meeting { display: flex; justify-content: space-between; align-items: baseline; padding: .6rem 0 .4rem }
+  .only-study .meeting b { font-size: 1.25rem; font-weight: 400 }
+  .js .only-study section.has-study { display: grid; grid-template-columns: 3.6rem 1fr; border-top: 1px solid var(--line); padding-block: .4rem }
+  .js .only-study section > h2 { display: block; font-size: 1.0625rem; font-weight: 600; line-height: 1.5rem; padding: 0 }
+  .only-study h2 span { display: none }
+  .only-study h2::before { content: attr(data-short) }
+  .js .only-study li.has-study { display: grid; grid-template-columns: 2.4rem 1fr; border: 0; margin: 0; padding: 0; font-size: 1.0625rem; line-height: 1.5rem }
+  .only-study li time span, .only-study .reading, .only-study i { display: none }
+  .only-study li time b { width: 1.4rem; font-size: 1.0625rem; text-align: right; font-variant-numeric: tabular-nums }
   .only-study .study { display: block; color: inherit; font-weight: 400 }
-  .js .only-study li.coming { background: var(--wash); box-shadow: 0 0 0 .3rem var(--wash) }
+  .only-study .review { font-style: italic }
+  html:not([lang=en]) .only-study .review { font-style: normal; font-weight: 600 }
+  .js .only-study li.coming { background: var(--wash); box-shadow: 0 0 0 .1rem var(--wash) }
   .only-study li.coming .study { color: var(--accent); font-weight: 600 }
+  .only-study a { text-decoration-color: transparent }
+  .only-study a:hover { text-decoration-color: currentColor }
+
+  /* the key verses of the year's study, under every view */
+  aside { border-top: 1px solid var(--ink); margin: 1rem clamp(.5rem, 2.5vw, 1.5rem) 0; padding-block: .9rem 1.25rem; font-size: 1.0625rem; line-height: 1.45 }
+  .js aside:not(.on) { display: none }
+  blockquote { margin: 0 }
+  blockquote + blockquote { margin-top: 1rem }
+  blockquote strong { font-weight: 600 }
+  blockquote footer { font-size: 1rem; margin-top: .3rem }
+  blockquote footer a { margin-right: .35rem }
+  .lord { font-variant-caps: small-caps }
+
+  @media (min-width: 43.01rem) {
+    /* January beside July */
+    .only-study .year.has-study { display: grid; grid-template: auto repeat(6, auto) / 1fr 1fr; grid-auto-flow: column; column-gap: 3rem }
+    .only-study .meeting { grid-column: 1 / -1 }
+    aside { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3rem }
+    blockquote + blockquote { margin-top: 0 }
+  }
 </style>
 <header>
   <div>
@@ -171,8 +197,9 @@
   </div>
 </header>
 <main>
-$months
+$years
 </main>
+$verses
 <script>
   const $$ = id => document.getElementById(id), all = selector => [...document.querySelectorAll(selector)];
   const main = document.querySelector("main"), sections = all("section"), select = $$("go");
@@ -196,6 +223,10 @@ $months
     const hash = "#" + view + "/" + month;
     history.replaceState(null, "", hash);
     for (const a of all("nav a[lang]")) a.hash = hash;
+    // a year without verses of its own shows those of the next plan
+    const verses = all("aside"), year = view == "study" ? document.querySelector(".coming")?.id : "d" + month;
+    const shown = verses.find(v => v.id.slice(1) == year?.slice(1, 5)) ?? verses[0];
+    for (const v of verses) v.classList.toggle("on", v == shown);
     choose(month == thisMonth && today || all("#m" + month + " li")[0]);
     // scroll this page only: scrollIntoView would also move the page around the frame
     scrollTo(0, 0);

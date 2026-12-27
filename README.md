@@ -34,8 +34,8 @@ Every push to `main` publishes the site.
    ```
 
 2. If the Chinese plan differs, add `data/study/<year>-zh.txt`.
-3. Optionally add `data/study/<year>.toml`, with the meeting time and the verses to
-   print under the study schedule. Copy the last one. Never add a meeting ID or a
+3. Optionally add `data/study/<year>.toml`, with the meeting time and the key
+   verses, for the print and the page. Copy the last one. Never add a meeting ID or a
    passcode.
 4. Run `pixi run check <year>`. It rejects passages that do not exist.
 5. Push to `main`.

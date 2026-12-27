@@ -1,5 +1,6 @@
 """The web page to embed on the church's website, with calendar feeds and prints."""
 
+import re
 import shutil
 from html import escape
 from importlib.resources import files
@@ -9,7 +10,7 @@ from string import Template
 from urllib.parse import quote
 
 from . import LANGS, ics, pdf, plan
-from .bible import BIBLES
+from .bible import BIBLES, Review
 from .fonts import FONTS
 from .plan import Item
 from .text import MONTHS, NAMES, TEXT, WEEKDAYS
@@ -22,11 +23,29 @@ def item_html(item: Item, lang: str) -> str:
     # word joiners keep a range such as 22–26 on one line
     title = item.title(lang).replace("–", "\u2060–\u2060")
     links = item.links(lang)
-    return f'<a href="{escape(links[0][1])}">{title}</a>' if links else title
+    title = f'<a href="{escape(links[0][1])}">{title}</a>' if links else title
+    kind = ' class="review"' if isinstance(item, Review) else ""
+    return f"<span{kind}>{title}</span>"
+
+
+def verses_html(year: int, lang: str) -> str:
+    """The key verses of the year's study, as on the printed schedule."""
+    out = []
+    for passage, text in plan.sheet(year, lang)["verses"]:
+        # the divine name in small capitals, and words between asterisks stressed
+        text = escape(text, quote=False).replace(
+            "LORD", '<span class="lord">Lord</span>'
+        )
+        text = re.sub(r"\*(.+?)\*", r"<strong>\1</strong>", text)
+        out.append(
+            f"<blockquote><p>{text}</p>"
+            f"<footer>{item_html(passage, lang)} {TEXT[lang]['bible']}</footer></blockquote>"
+        )
+    return f'<aside id="v{year}">{"".join(out)}</aside>' if out else ""
 
 
 def months_html(plans: dict[str, list[plan.Day]], lang: str) -> str:
-    """A section for each month. The style sheet makes a grid or a list of it."""
+    """A section for each month of a year. The style sheet makes a grid or a list."""
     rows = sorted(
         ((day, kind, items) for kind in plans for day, items in plans[kind]),
         key=lambda row: row[:2],
@@ -36,8 +55,9 @@ def months_html(plans: dict[str, list[plan.Day]], lang: str) -> str:
     )
     out = []
     for (year, month), in_month in groupby(rows, lambda r: (r[0].year, r[0].month)):
-        title = f"{MONTHS[lang][month - 1]} {year}"
-        out.append(f'<section id="m{year}-{month:02}"><h2>{title}</h2>')
+        name = MONTHS[lang][month - 1]
+        out.append(f'<section id="m{year}-{month:02}">')
+        out.append(f'<h2 data-short="{name[:3]}"><span>{name} {year}</span></h2>')
         out.append(f'<div class="week" aria-hidden="true">{weekdays}</div><ol>')
         for day, entries in groupby(in_month, lambda r: r[0]):
             entries = list(entries)
@@ -51,11 +71,21 @@ def months_html(plans: dict[str, list[plan.Day]], lang: str) -> str:
             )
             for _, kind, items in entries:
                 heading = f"<i>{TEXT[lang]['study']}</i>" if kind == "study" else ""
-                passages = "".join(f"<span>{item_html(i, lang)}</span>" for i in items)
+                passages = "".join(item_html(i, lang) for i in items)
                 out.append(f'<p class="{kind}">{heading}{passages}</p>')
             out.append("</div></li>")
         out.append("</ol></section>")
     return "\n".join(out)
+
+
+def year_html(year: int, lang: str) -> str:
+    plans = {"reading": plan.reading(year), "study": plan.study(year, lang)}
+    kind = "year has-study" if plans["study"] else "year"
+    meeting = plan.sheet(year, lang).get("meeting", "")
+    return (
+        f'<div class="{kind}"><p class="meeting"><b>{year}</b> {meeting}</p>'
+        f"{months_html(plans, lang)}</div>"
+    )
 
 
 def bibles_html(lang: str) -> str:
@@ -124,7 +154,8 @@ def build(root: Path, year: int, url: str) -> None:
                 for other in LANGS
             ),
             bibles=bibles_html(lang),
-            months=months_html(plans, lang),
+            years="".join(year_html(y, lang) for y in years),
+            verses="".join(verses_html(y, lang) for y in years),
         )
         (out / lang).mkdir()
         (out / lang / "index.html").write_text(text, encoding="utf-8")
