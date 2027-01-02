@@ -251,7 +251,7 @@ test("Bibles in other languages, and the web app", async (t) => {
   await shot(page, "bibles-fr");
   await page.locator("#language").selectOption("en");
   await shot(page, "bibles-en");
-  await page.locator("#bible-list").getByText("LSB", { exact: true }).click();
+  await page.locator("#bible-list").getByText("LSB (Logos)", { exact: true }).click();
   assert.equal(await link.getAttribute("href"), "https://ref.ly/logosres/lgcystndrdbblsb?ref=Bible.Mt1");
   await page.getByRole("button", { name: "Settings" }).click();
   await page.getByLabel("Logos on the web").check();

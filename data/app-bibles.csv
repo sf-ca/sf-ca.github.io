@@ -1,108 +1,112 @@
-id,lang,label,title,biblia,logos
-cuv,zh-Hant,和合本（繁體）,中文聖經和合本（神版．繁體）,hlybbltrdshndtn,hlybbltrdshndtn
-cuvs,zh-Hans,和合本（简体）,中文圣经和合本－神版 (简体),hlybblsmpshndtn,hlybblsmpshndtn
-nkjv,en,NKJV,The New King James Version,nkjv,nkjv
-esv,en,ESV,English Standard Version,esv,esv
-nasb95,en,NASB95,New American Standard Bible (1995),nasb95,nasb95
-asv,en,ASV,American Standard Version,asv,asv
-av1873,en,AV 1873,The Cambridge Paragraph Bible of the Authorized English Version,av1873,av1873
-csb,en,CSB,Christian Standard Bible,csb,csb
-darby,en,DARBY,1890 Darby Bible,darby,darby
-gnb,en,GNB,Good News Translation,gnb,gnb
-godsword,en,GW,GOD’S WORD Translation,godsword,godsword
-hcsb,en,HCSB,The Holman Christian Standard Bible,hcsb,hcsb
-kjv,en,KJV 1900,King James Version,kjv,kjv1900
-leb,en,LEB,The Lexham English Bible,leb,leb
-message,en,MSG,The Message: The Bible in Contemporary Language,message,message
-ncv,en,NCV,New Century Version,ncv,ncv
-gs-netbible,en,NET,The NET Bible,gs-netbible,gs_netbible
-nirv,en,NIrV,New International Reader’s Version (1998),nirv,nirv
-niv,en,NIV,New International Version (2011),niv,niv2011
-nlt,en,NLT,New Living Translation,nlt,nlt
-nrsvue,en,NRSVue,New Revised Standard Version: Updated Edition,nrsvue,nrsvue
-rsv,en,RSV,The Revised Standard Version,rsv,rsv
-rsvce,en,RSVCE,The Revised Standard Version Catholic Edition,rsvce,rsvce
-ylt,en,YLT,Young’s Literal Translation,ylt,ylt
-rcuv,zh-Hant,和合本修訂版,中文聖經和合本修訂版（上帝版．繁體）,,rcuv
-cunp,zh-Hant,新標點和合本,中文聖經新標點和合本（上帝版．繁體）,,zh-cunptrd
-cunpss,zh-Hant,新標點和合本研讀本,中文新標點和合本研讀本聖經（神版）－經文（繁體）,,cuvtwtrdchn
-cnv,zh-Hant,聖經新譯本,聖經新譯本（繁體•神字版）,,chnsnwvrsn
-cunpss-hans,zh-Hans,新标点和合本研读本,中文新标点和合本研读本圣经（神版）－经文（简体）,,cuvtwsimpchn
-ccb,zh-Hans,当代译本修订版,中文当代译本修订版圣经（简体）,,chnscntmprrybbl
-peking,zh-Hans,京委本,中文京委本圣经,,pkngcmmttchnbbl
-lsb,en,LSB,Legacy Standard Bible,,lgcystndrdbblsb
-abuv,en,ABUV,The Holy Bible Containing the Old and New Testaments (American Baptist 1913),,hlybblbaptist
-bbe,en,BBE,Bible in Basic English,,e4_bbe
-bsb,en,BSB,Berean Standard Bible,,dblbba9f40183526463
-cev,en,CEV,The Contemporary English Version,,cev
-cjb,en,CJB,Complete Jewish Bible,,cjbib
-coverdale,en,Coverdale,The Holy Scriptures Faithfully and Truly Translated,,hlyscripcdale
-dr,en,D-R,Douay-Rheims Bible,,douayrheims
-emph,en,EMPH,The Emphasized Bible,,emphbbl
-erv,en,ERV,English Revised Version (1895),,hlybblotnt1895
-easy,en,ERV (Easy-to-Read),Holy Bible: Easy-to-Read Version,,ws_f513950013d349189c37695ba6d00477
-fbv,en,FBV,Free Bible Version,,dbl65eec8e0b60e656b
-geneva,en,Geneva,Geneva Bible,,genevabbl1599
-isv,en,ISV,International Standard Version,,isv
-kjv1769,en,KJV 1769,The Holy Bible: King James Version,,kjv
-kjvws,en,KJV (WordSearch),King James Version (WordSearch Edition),,ws_0_1
-wskjv,en,KJV (Word Study),The Complete Word Study: Old & New Testament,,wskjv
-lsv,en,LSV,Literal Standard Version,,dbl01b29f4b342acc35
-mev,en,MEV,Modern English Version,,mev
-mlb,en,MLB,The Modern Language Bible: Berkeley Version,,ws_c32210f9ac92450994f34954942dd3b2
-nabre,en,NABRE,New American Bible: Revised Edition,,nabre
-nasb77,en,NASB 1977,New American Standard Bible (1977),,nasb
-nasb2020,en,NASB 2020,New American Standard Bible (2020),,nasb2020
-nasb95para,en,NASB95 (Paragraph),New American Standard Bible (1995): Paragraph Version,,nasb95para
-ncpb,en,NCPB,The New Cambridge Paragraph Bible with the Apocrypha: King James Version,,ncpbwithapocr
-net2,en,NET 2nd ed.,The NET Bible (Second Edition),,netbible2ed
-netnoteless,en,NET (Noteless),The NET Bible First Edition (Noteless),,gs_netnoteless
-niv84,en,NIV 1984,The New International Version (1984),,niv
-nivuk,en,NIVUK,New International Version: Anglicised Edition (2011),,anglniv2011
-nrsv,en,NRSV,The New Revised Standard Version,,nrsv
-nrsvce,en,NRSVCE,New Revised Standard Version: Catholic Edition,,nrsvce
-sharpe,en,Sharpe,The Holy Bible: Being a Revision of the Authorised English Version,,hlybblsharpe
-jsmith,en,Smith,The Holy Bible: Translated Literally from the Original Tongues (Julia Smith),,hlybbljsmith
-t4t,en,T4T,The Holy Bible: A Translation for Translators,,dbl66c22495370cdfc0
-tniv,en,TNIV,Today’s New International Version,,tniv
-web,en,WEB,World English Bible,,wrdenglshbblvol1
-webi,en,WEB Int.,World English Bible (International Edition),,wrdenglshbblvol2
-webster,en,Webster,The Holy Bible in the Common Version (Webster),,hlybblwebster
-wycliffe1,en,Wycliffe (Early),The Holy Bible in the earliest English versions by Wycliffe: earlier version,,wycliffebblearly
-wycliffe2,en,Wycliffe (Later),The Holy Bible in the earliest English versions by Wycliffe: later version,,wycliffebbllater
-vandyke,ar,فاندايك,Arabic Bible (Smith & Van Dyke),ar-vandyke,ar-vandyke
-kralicka,cs,Kralická,Podle Původního Vydání Kralického,cs-kr1579,cs-kr1579
-csp,cs,ČSP,Český Studijní Překlad,,czechsb
-lu1912,de,LU12,Luther 1912,lu1912,lu1912
-elb1905,de,ELB 1905,Elberfelder 1905,elberfelder1905,elberfelder1905
-neue,de,NeÜ,Neue evangelistische Übersetzung,neu,neu
-lu1984,de,LU84,Luther 1984,,lutbib1984
-lstb,de,LSTBB,Luther Studienbibel (2025): Bibeltext,,lthrstbbltxt
-eu,de,EÜ,Einheitsübersetzung (2017),,nhtsbrstzng2017
-lu1912s,de,LU12 (Strong),1912 Lutherbibel mit Strongs Zahlen,,dbl926aa5efbc5e04e2
-bidf,de,BidF,Die Bibel in deutscher Fassung,,dbbldtschrfssng
-rvr60,es,RVR60,Reina Valera Revisada (1960),rvr60,rvr60
-lbla,es,LBLA,La Biblia de las Américas,lbla95,lbla95
-nbla,es,NBLA,Nueva Biblia de las Américas,nblh,nblh
-palabra,es,La Palabra,La Palabra: El Mensaje de Dios para mí,bbllplbrdcnltnm,bbllplbrdcnltnm
-nbv,es,NBV,Nueva Biblia Viva,,dble1592fe262f26754
-nvic,es,NVIC,Nueva Versión Internacional (Castellano),,dbl2f416c6f03dd8090
-rv1909,es,RV1909,Reina-Valera 1909,,sc_ubbllg
-torres,es,Torres Amat,La Sagrada Biblia,,lsgrdbblftrrsmt
-sev,es,Versión Antigua,Las Sagradas Escrituras: Versión Antigua,,ws_e83c573ae213456faed37a16e51e3646
-raamattu,fi,Raamattu,Raamattu (1933 ja 1938),,fi-raamattu
-lsg,fr,LSG,La Bible Louis Segond 1910,lsg,lsg
-s21,fr,S21,La Bible Segond 21,ec-sbgbibs212007,ec-sbgbibs212007
-karoli,hu,KAR,Szent Biblia (Károli),hu-bible,hu-bible
-diodati,it,Diodati,Giovanni Diodati Bibbia (1649),it-diodati1649,it-diodati1649
-cei,it,BCEI,La Sacra Bibbia,,lasacrabibbia
-krv,ko,개역한글,성경전서 개역한글판,ko-krv,ko-krv
-vulgata,la,VUL,Biblia Sacra Vulgata,,vulgate
-clementina,la,VGCLEM,Biblia Vulgata Clementina,,vulgataclem
-nova,la,NVUL,Nova Vulgata Bibliorum Sacrorum Editio,,novavulgata
-svv,nl,SVV,Statenvertaling,,svv
-ara,pt,ARA,Almeida Revista e Atualizada,bb-sbb-ra,bb_sbb_ra
-ntlh,pt,NTLH,Nova Tradução na Linguagem de Hoje,bb-sbb-ntlh,bb_sbb_ntlh
-almeida1819,pt,Almeida 1819,A Biblia Sagrada Contendo o Novo e o Velho Testamento,,bbl1819txtrcpts
-rst,ru,RST,Русский Синодальный Перевод (1876/1956),,rst
-kthd,vi,KTHĐ,Kinh Thánh Hiện Đại,,dbl5cc7093967a0a392
+id,lang,label,title,biblia,logos,numbering
+cuv,zh-Hant,和合本（繁體）,中文聖經和合本（神版．繁體）,hlybbltrdshndtn,hlybbltrdshndtn,
+cuvs,zh-Hans,和合本（简体）,中文圣经和合本－神版 (简体),hlybblsmpshndtn,hlybblsmpshndtn,
+nkjv,en,NKJV,The New King James Version,nkjv,nkjv,
+esv,en,ESV,English Standard Version,esv,esv,
+nasb95,en,NASB95,New American Standard Bible (1995),nasb95,nasb95,
+lsb-biblia,en,LSB,Legacy Standard Bible,lsb,lgcystndrdbblsb,
+asv,en,ASV,American Standard Version,asv,asv,
+av1873,en,AV 1873,The Cambridge Paragraph Bible of the Authorized English Version,av1873,av1873,
+csb,en,CSB,Christian Standard Bible,csb,csb,
+darby,en,DARBY,1890 Darby Bible,darby,darby,
+dr-biblia,en,D-R,Douay-Rheims Bible,douayrheims,douayrheims,vulgate
+gnb,en,GNB,Good News Translation,gnb,gnb,
+godsword,en,GW,GOD’S WORD Translation,godsword,godsword,
+hcsb,en,HCSB,The Holman Christian Standard Bible,hcsb,hcsb,
+kjv,en,KJV 1900,King James Version,kjv,kjv1900,
+leb,en,LEB,The Lexham English Bible,leb,leb,
+message,en,MSG,The Message: The Bible in Contemporary Language,message,message,
+ncv,en,NCV,New Century Version,ncv,ncv,
+gs-netbible,en,NET,The NET Bible,gs-netbible,gs_netbible,
+nirv,en,NIrV,New International Reader’s Version (1998),nirv,nirv,
+niv,en,NIV,New International Version (2011),niv,niv2011,
+nlt,en,NLT,New Living Translation,nlt,nlt,
+nrsvue,en,NRSVue,New Revised Standard Version: Updated Edition,nrsvue,nrsvue,
+rsv,en,RSV,The Revised Standard Version,rsv,rsv,
+rsvce,en,RSVCE,The Revised Standard Version Catholic Edition,rsvce,rsvce,
+ylt,en,YLT,Young’s Literal Translation,ylt,ylt,
+rcuv,zh-Hant,和合本修訂版,中文聖經和合本修訂版（上帝版．繁體）,,rcuv,
+cunp,zh-Hant,新標點和合本,中文聖經新標點和合本（上帝版．繁體）,,zh-cunptrd,
+cunpss,zh-Hant,新標點和合本研讀本,中文新標點和合本研讀本聖經（神版）－經文（繁體）,,cuvtwtrdchn,
+cnv,zh-Hant,聖經新譯本,聖經新譯本（繁體•神字版）,,chnsnwvrsn,
+cunpss-hans,zh-Hans,新标点和合本研读本,中文新标点和合本研读本圣经（神版）－经文（简体）,,cuvtwsimpchn,
+ccb,zh-Hans,当代译本修订版,中文当代译本修订版圣经（简体）,,chnscntmprrybbl,
+peking,zh-Hans,京委本,中文京委本圣经,,pkngcmmttchnbbl,
+lsb,en,LSB (Logos),Legacy Standard Bible,,lgcystndrdbblsb,
+abuv,en,ABUV,The Holy Bible Containing the Old and New Testaments (American Baptist 1913),,hlybblbaptist,
+bbe,en,BBE,Bible in Basic English,,e4_bbe,
+bsb,en,BSB,Berean Standard Bible,,dblbba9f40183526463,
+cev,en,CEV,The Contemporary English Version,,cev,
+cjb,en,CJB,Complete Jewish Bible,,cjbib,
+coverdale,en,Coverdale,The Holy Scriptures Faithfully and Truly Translated,,hlyscripcdale,
+dr,en,D-R (Logos),Douay-Rheims Bible,,douayrheims,
+emph,en,EMPH,The Emphasized Bible,,emphbbl,
+erv,en,ERV,English Revised Version (1895),,hlybblotnt1895,
+easy,en,ERV (Easy-to-Read),Holy Bible: Easy-to-Read Version,,ws_f513950013d349189c37695ba6d00477,
+fbv,en,FBV,Free Bible Version,,dbl65eec8e0b60e656b,
+geneva,en,Geneva,Geneva Bible,,genevabbl1599,
+isv,en,ISV,International Standard Version,,isv,
+kjv1769,en,KJV 1769,The Holy Bible: King James Version,,kjv,
+kjvws,en,KJV (WordSearch),King James Version (WordSearch Edition),,ws_0_1,
+wskjv,en,KJV (Word Study),The Complete Word Study: Old & New Testament,,wskjv,
+lsv,en,LSV,Literal Standard Version,,dbl01b29f4b342acc35,
+mev,en,MEV,Modern English Version,,mev,
+mlb,en,MLB,The Modern Language Bible: Berkeley Version,,ws_c32210f9ac92450994f34954942dd3b2,
+nabre,en,NABRE,New American Bible: Revised Edition,,nabre,
+nasb77,en,NASB 1977,New American Standard Bible (1977),,nasb,
+nasb2020,en,NASB 2020,New American Standard Bible (2020),,nasb2020,
+nasb95para,en,NASB95 (Paragraph),New American Standard Bible (1995): Paragraph Version,,nasb95para,
+ncpb,en,NCPB,The New Cambridge Paragraph Bible with the Apocrypha: King James Version,,ncpbwithapocr,
+net2,en,NET 2nd ed.,The NET Bible (Second Edition),,netbible2ed,
+netnoteless,en,NET (Noteless),The NET Bible First Edition (Noteless),,gs_netnoteless,
+niv84,en,NIV 1984,The New International Version (1984),,niv,
+nivuk,en,NIVUK,New International Version: Anglicised Edition (2011),,anglniv2011,
+nrsv,en,NRSV,The New Revised Standard Version,,nrsv,
+nrsvce,en,NRSVCE,New Revised Standard Version: Catholic Edition,,nrsvce,
+sharpe,en,Sharpe,The Holy Bible: Being a Revision of the Authorised English Version,,hlybblsharpe,
+jsmith,en,Smith,The Holy Bible: Translated Literally from the Original Tongues (Julia Smith),,hlybbljsmith,
+t4t,en,T4T,The Holy Bible: A Translation for Translators,,dbl66c22495370cdfc0,
+tniv,en,TNIV,Today’s New International Version,,tniv,
+web,en,WEB,World English Bible,,wrdenglshbblvol1,
+webi,en,WEB Int.,World English Bible (International Edition),,wrdenglshbblvol2,
+webster,en,Webster,The Holy Bible in the Common Version (Webster),,hlybblwebster,
+wycliffe1,en,Wycliffe (Early),The Holy Bible in the earliest English versions by Wycliffe: earlier version,,wycliffebblearly,
+wycliffe2,en,Wycliffe (Later),The Holy Bible in the earliest English versions by Wycliffe: later version,,wycliffebbllater,
+vandyke,ar,فاندايك,Arabic Bible (Smith & Van Dyke),ar-vandyke,ar-vandyke,
+kralicka,cs,Kralická,Podle Původního Vydání Kralického,cs-kr1579,cs-kr1579,
+csp,cs,ČSP,Český Studijní Překlad,,czechsb,
+lu1912,de,LU12,Luther 1912,lu1912,lu1912,
+elb1905,de,ELB 1905,Elberfelder 1905,elberfelder1905,elberfelder1905,
+neue,de,NeÜ,Neue evangelistische Übersetzung,neu,neu,
+lu1984,de,LU84,Luther 1984,,lutbib1984,
+lstb,de,LSTBB,Luther Studienbibel (2025): Bibeltext,,lthrstbbltxt,
+eu,de,EÜ,Einheitsübersetzung (2017),,nhtsbrstzng2017,
+lu1912s,de,LU12 (Strong),1912 Lutherbibel mit Strongs Zahlen,,dbl926aa5efbc5e04e2,
+bidf,de,BidF,Die Bibel in deutscher Fassung,,dbbldtschrfssng,
+rvr60,es,RVR60,Reina Valera Revisada (1960),rvr60,rvr60,
+lbla,es,LBLA,La Biblia de las Américas,lbla95,lbla95,
+nbla,es,NBLA,Nueva Biblia de las Américas,nblh,nblh,
+palabra,es,La Palabra,La Palabra: El Mensaje de Dios para mí,bbllplbrdcnltnm,bbllplbrdcnltnm,
+nbv,es,NBV,Nueva Biblia Viva,,dble1592fe262f26754,
+nvic,es,NVIC,Nueva Versión Internacional (Castellano),,dbl2f416c6f03dd8090,
+rv1909,es,RV1909,Reina-Valera 1909,,sc_ubbllg,
+torres,es,Torres Amat,La Sagrada Biblia,,lsgrdbblftrrsmt,
+sev,es,Versión Antigua,Las Sagradas Escrituras: Versión Antigua,,ws_e83c573ae213456faed37a16e51e3646,
+raamattu,fi,Raamattu,Raamattu (1933 ja 1938),,fi-raamattu,
+lsg,fr,LSG,La Bible Louis Segond 1910,lsg,lsg,
+s21,fr,S21,La Bible Segond 21,ec-sbgbibs212007,ec-sbgbibs212007,
+karoli,hu,KAR,Szent Biblia (Károli),hu-bible,hu-bible,
+diodati,it,Diodati,Giovanni Diodati Bibbia (1649),it-diodati1649,it-diodati1649,
+cei,it,BCEI,La Sacra Bibbia,,lasacrabibbia,
+krv,ko,개역한글,성경전서 개역한글판,ko-krv,ko-krv,
+clementina-biblia,la,VGCLEM,Biblia Vulgata Clementina,vulgataclem,vulgataclem,vulgate
+vulgata,la,VUL,Biblia Sacra Vulgata,,vulgate,
+clementina,la,VGCLEM (Logos),Biblia Vulgata Clementina,,vulgataclem,
+nova,la,NVUL,Nova Vulgata Bibliorum Sacrorum Editio,,novavulgata,
+svv,nl,SVV,Statenvertaling,,svv,
+ara,pt,ARA,Almeida Revista e Atualizada,bb-sbb-ra,bb_sbb_ra,
+ntlh,pt,NTLH,Nova Tradução na Linguagem de Hoje,bb-sbb-ntlh,bb_sbb_ntlh,
+almeida1819,pt,Almeida 1819,A Biblia Sagrada Contendo o Novo e o Velho Testamento,,bbl1819txtrcpts,
+rst-biblia,ru,RST,Русский Синодальный Перевод (1876/1956),rst,rst,synodal
+rst,ru,RST (Logos),Русский Синодальный Перевод (1876/1956),,rst,
+kthd,vi,KTHĐ,Kinh Thánh Hiện Đại,,dbl5cc7093967a0a392,

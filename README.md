@@ -63,7 +63,9 @@ README explains its links, its Bibles and sync in full. In short:
   secret gist, `sfca-bible-reading.json`, of their own GitHub account. Nothing is sent to
   the church.
 - Passages are ordinary links that the Logos app opens on an iPhone, or else biblia.com.
-  Bibles listed as "Logos only" open at `ref.ly/logosres/…`. "Logos on the web" opens
+  Those under "In your Logos library" open at `ref.ly/logosres/…`. The LSB and three Bibles
+  that number the psalms differently are in both lists, as biblia.com is free for anyone;
+  the app converts the numbers in links to biblia.com. "Logos on the web" opens
   `app.logos.com/books/…`, where the New Testament starts at book 61.
 
 `src/sfca_bible/app.py` builds it from `src/sfca_bible/app/`. It works out the days of any
@@ -89,7 +91,7 @@ pixi run test-browser  # use the app in it
 | `data/reading/splits.csv` | which reading to split in two when a year has more days |
 | `data/study/` | the study plan of each year, and what its printed sheet adds |
 | `data/bibles.csv` | the Bibles on biblia.com, and their names in its links; `pixi run bibles` refreshes it |
-| `data/app-bibles.csv` | the Bibles offered in the app: `biblia` and `logos` are their names in links, and the first of each language is the default |
+| `data/app-bibles.csv` | the Bibles offered in the app: `biblia` and `logos` are their names in links, `numbering` is for those with other psalm numbers, and the first of each language is the default |
 | `data/books.csv` | book names, also in the other languages of the app, abbreviations, [biblia.com](https://biblia.com) names, and verses in each chapter |
 
 The fonts are subsets of EB Garamond and Noto Serif, under the SIL Open Font

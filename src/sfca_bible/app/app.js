@@ -349,7 +349,7 @@ function showBibles() {
   const inLanguage = BIBLES.filter((b) => b.lang === $("language").value);
   const groups = [
     [t("onBiblia"), inLanguage.filter((b) => b.biblia)],
-    [t("logosOnly"), inLanguage.filter((b) => !b.biblia)],
+    [t("inLogos"), inLanguage.filter((b) => !b.biblia)],
   ];
   $("bible-list").replaceChildren(...groups.filter(([, bibles]) => bibles.length).flatMap(([name, bibles]) => [
     h("h2", {}, name),

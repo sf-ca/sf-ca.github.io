@@ -74,8 +74,7 @@ test("links", () => {
   assert.equal(plan.link("Genesis 1-2", bible("rcuv")), "https://ref.ly/logosres/rcuv?ref=Bible.Ge1-2");
   assert.equal(plan.link("Jude", bible("lsb")), "https://ref.ly/logosres/lgcystndrdbblsb?ref=Bible.Jud1.1-25");
   assert.equal(new Set(BIBLES.map((b) => b.id)).size, BIBLES.length);
-  // Biblia ignores that these number the psalms differently
-  for (const id of ["rst", "clementina", "dr"]) assert.equal(bible(id).biblia, "");
+  assert.equal(plan.link("Jude", bible("lsb-biblia")), "https://biblia.com/bible/lsb/Jud.1.1-25");
   const web = (passage, id) => plan.link(passage, bible(id), "web");
   assert.equal(web("Genesis 1-2", "rcuv"), "https://app.logos.com/books/rcuv/references/bible.1.1.1");
   assert.equal(web("Malachi 1-4", "esv"), "https://app.logos.com/books/esv/references/bible.39.1.1");
@@ -87,6 +86,34 @@ test("links", () => {
       assert.match(plan.link(passage, b), /^https:\/\/(biblia\.com\/bible\/[\w-]+\/\w+\.|ref\.ly\/logosres\/[\w-]+\?ref=Bible\.\w*[a-z])\d+(\.\d+)?(-\d+(\.\d+)?)?$/);
     }
   }
+});
+
+test("Bibles that number the psalms differently", () => {
+  const biblia = (passage, id) => plan.link(passage, bible(id)).split("/").at(-1);
+  for (const id of ["rst-biblia", "clementina-biblia", "dr-biblia"]) {
+    for (const [passage, expected] of Object.entries({
+      "Psalms 9": "Ps.9", "Psalms 10": "Ps.9.22-39", "Psalms 11": "Ps.10", "Psalms 23": "Ps.22",
+      "Psalms 112-113": "Ps.111-112", "Psalms 114-115": "Ps.113", "Psalms 116-117": "Ps.114-116",
+      "Psalms 118": "Ps.117", "Psalms 119:49-88": "Ps.118.49-88", "Psalms 146": "Ps.145",
+      "Psalms 147-148": "Ps.146-148", "Psalms 149": "Ps.149", "Job 36-37": "Job.36-37",
+      "Job 38-39": "Job.38.1-39.30", "Matthew 1": "Mt.1",
+    })) {
+      assert.ok(PASSAGES.includes(passage), passage);
+      assert.equal(biblia(passage, id), expected, id);
+    }
+  }
+  assert.equal(biblia("Job 40-42", "dr-biblia"), "Job.39.31-42.16");
+  assert.equal(biblia("Job 40-42", "rst-biblia"), "Job.39.31-42.17");
+  // the three go through the psalms in order, leaving none out
+  const covered = PLAN.psalms[104].flatMap((passage) => {
+    const [from, to = from] = plan.renumber("Psalms", passage.slice(7), "vulgate").split(":")[0].split("-").map(Number);
+    return Array.from({ length: to - from + 1 }, (_, i) => from + i);
+  });
+  assert.deepEqual([...new Set(covered)], Array.from({ length: 150 }, (_, i) => i + 1));
+  // others, and Logos, are given the usual numbers
+  assert.equal(biblia("Psalms 23", "esv"), "Ps.23");
+  assert.equal(biblia("Psalms 23", "rst"), "rst?ref=Bible.Ps23");
+  assert.equal(plan.link("Psalms 23", bible("rst-biblia"), "web"), "https://app.logos.com/books/rst/references/bible.19.23.1");
 });
 
 test("a backup comes back whole, and restoring loses nothing", () => {

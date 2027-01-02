@@ -57,6 +57,8 @@ each language, `store.js` the state and merging, `sync.js` the gist, `app.js` th
   the format must change, raise `VERSION` in `store.js` and go on reading the old one.
 - The words of the app are in `app/text.js`, never in `index.html`. After changing the Chinese,
   run `pixi run fonts`. "English" at the top must stay readable in every language.
+- `renumber` in `plan.js` knows only the passages of this plan. If `data/reading/` changes,
+  check those of Psalms and Job in the Vulgate and the Synodal Bible again.
 - `plan.js` repeats `plan.reading` in JavaScript; a test compares them for 2020 to 2050.
 - Passages in the app must be ordinary links, unlike those on the page: only then does iOS
   open the Logos app.

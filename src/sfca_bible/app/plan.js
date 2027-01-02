@@ -96,6 +96,27 @@ export function label(passage, lang) {
   return `${name} ${ref.replace("-", "–")}`.trim();
 }
 
+// Passages of the plan that the Vulgate and the Russian Synodal Bible divide differently.
+const DIVIDED = {
+  Psalms: { 10: "9:22-39", "114-115": "113", "116-117": "114-116" },
+  Job: { "38-39": "38:1-39:30", "40-42": "39:31-42:16" },
+};
+const SYNODAL_JOB = { "40-42": "39:31-42:17" };
+
+/**
+ * The same passage as the "vulgate" or "synodal" numbering has it. Logos does this by itself.
+ * The plan splits only Psalm 119 by verses, which has no title for these Bibles to count as one.
+ */
+export function renumber(name, ref, numbering) {
+  const divided = (numbering === "synodal" && name === "Job" && SYNODAL_JOB[ref]) || DIVIDED[name]?.[ref];
+  if (divided) return divided;
+  if (name !== "Psalms") return ref;
+  const lower = (psalm) => (psalm > 10 && psalm < 148 ? psalm - 1 : psalm);
+  const [psalms, verses] = ref.split(":");
+  const own = psalms.split("-").map((n) => lower(Number(n))).join("-");
+  return verses ? `${own}:${verses}` : own;
+}
+
 /**
  * The link to a passage: "app" is a link that the Logos app opens, "web" is the Logos web app.
  * See "The app" in README.md.
@@ -107,8 +128,10 @@ export function link(passage, bible, opener) {
     const [, chapter, verse = 1] = full.match(/^(\d+)(?::(\d+))?/); // it opens at a verse
     return `https://app.logos.com/books/${bible.logos}/references/bible.${book.number}.${chapter}.${verse}`;
   }
-  const dotted = full.replaceAll(":", ".");
-  return bible.biblia
-    ? `https://biblia.com/bible/${bible.biblia}/${book.abbrev}.${dotted}`
-    : `https://ref.ly/logosres/${bible.logos}?ref=Bible.${book.abbrev}${dotted}`;
+  const dotted = (numbers) => numbers.replaceAll(":", ".");
+  if (bible.biblia) {
+    const own = bible.numbering ? renumber(book.names.en, full, bible.numbering) : full;
+    return `https://biblia.com/bible/${bible.biblia}/${book.abbrev}.${dotted(own)}`;
+  }
+  return `https://ref.ly/logosres/${bible.logos}?ref=Bible.${book.abbrev}${dotted(full)}`;
 }
