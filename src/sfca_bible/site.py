@@ -30,10 +30,7 @@ OPEN = """<!doctype html>
 </script>
 """
 #: Read by Cloudflare. The first page is in the language that the church's website embeds.
-#: `/bible/` is where everything was until January 2027.
-REDIRECTS = """/ /zh-Hant/ 302
-/bible/* /:splat 302
-"""
+REDIRECTS = "/ /zh-Hant/ 302\n"
 
 
 def item_html(item: Item, lang: str) -> str:
