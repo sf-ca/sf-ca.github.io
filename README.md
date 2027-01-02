@@ -55,9 +55,9 @@ first. It is made with [bible-reading-plans](https://github.com/ickc/bible-readi
 README explains its links, its Bibles and how progress is kept. `app/app.json` has what is ours:
 the words, the colours, and which plan in `data/reading/` is read on which days.
 
-It has the daily reading only, not the Bible study. It begins in Traditional Chinese, or in the
-language of the page it was opened from. It works out the days of any year by itself, so it needs
-nothing in a new year.
+It has the daily reading only, not the Bible study. It begins in the language of the
+page it was opened from, or else of the device: English, if that is not Chinese. It works out the
+days of any year by itself, so it needs nothing in a new year.
 
 To move to a new version of the library, run `pixi run npm install <address of the package>`,
 then `pixi run test` and look at the app.

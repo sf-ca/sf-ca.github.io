@@ -6,6 +6,7 @@
     "en",
     "zh-Hans"
   ],
+  "followDevice": true,
   "source": "https://github.com/sf-ca/sf-ca.github.io",
   "colors": {
     "accent": [
