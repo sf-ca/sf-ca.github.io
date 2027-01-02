@@ -22,7 +22,7 @@ extend-select = ["I", "B", "UP"]
 testpaths = ["tests"]
 
 [tool.pixi.workspace]
-name = "sf-ca.github.io"
+name = "bible-reading"
 channels = ["conda-forge"]
 platforms = ["linux-64", "linux-aarch64", "osx-arm64"]
 
@@ -45,10 +45,13 @@ ics = { cmd = "sfca-bible ics", description = "Write a year's calendar files to 
 pdf = { cmd = "sfca-bible pdf", description = "Write a year's A5 prints, the calendar and the one-page study schedule, to build/pdf (args: YEAR)" }
 library = { cmd = "npm ci", inputs = ["package.json", "package-lock.json"], outputs = ["node_modules/.package-lock.json"], description = "Install the library that the app is made with" }
 page = { cmd = "sfca-bible site", description = "Write the web page and its calendar feeds to build/site (args: [--year YEAR])" }
-app = { cmd = "npx bible-reading-plans build app --out build/site/bible/app", depends-on = ["library", "page"], description = "Add the reading app to build/site" }
+app = { cmd = "npx bible-reading-plans build app --out build/site/app", depends-on = ["library", "page"], description = "Add the reading app to build/site" }
 site = { depends-on = ["page", "app"], description = "Write everything that is published to build/site" }
 check-app = { cmd = "npx bible-reading-plans check app", depends-on = ["library"], description = "Check that the reading plan of the app covers the whole Bible in every year" }
-serve = { cmd = "python -m http.server --directory build/site 8000", depends-on = ["site"], description = "Preview the web page at http://localhost:8000/bible/en/" }
+tables-here = { cmd = "npx wrangler d1 migrations apply reading-progress --local", depends-on = ["library"], env = { CI = "1" }, description = "Make the table of the sync server in the database for previews" }
+serve = { cmd = "npx wrangler dev --port 8000", depends-on = ["site", "tables-here"], description = "Preview the website at http://localhost:8000, with a sync server of its own" }
+tables = { cmd = "npx wrangler d1 migrations apply reading-progress --remote", depends-on = ["library"], env = { CI = "1" }, description = "Bring the table of the sync server at Cloudflare up to date (run by CI)" }
+deploy = { cmd = "npx wrangler deploy", depends-on = ["tables"], description = "Publish build/site, which has to be built before (run by CI, after the tests)" }
 fonts = { cmd = "python scripts/build_fonts.py", description = "Rebuild the font subsets, when the tests report a missing character" }
 bibles = { cmd = "python scripts/update_bibles.py", description = "Refresh the Bible versions to choose from, from biblia.com" }
 test = { cmd = "pytest -q", depends-on = ["library"], description = "Run the tests" }

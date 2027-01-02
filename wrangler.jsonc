@@ -1,0 +1,24 @@
+// The website at https://reading.sf-ca.org, a Cloudflare Worker in the account of the church.
+// Its files are free to serve. Only requests for /sync/ run code, which comes with the app.
+// The domain is connected in Cloudflare and not here, so that the token in CI needs no access to DNS.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bible-reading",
+  "account_id": "bc68606ee3a7cd608bae434921fdc22e",
+  "compatibility_date": "2026-12-01",
+  "main": "node_modules/bible-reading-plans/server/cloudflare.js",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "build/site" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "reading-progress",
+      "database_id": "35000dd7-ee32-40d1-b034-42a56c84bbd0",
+      "migrations_dir": "node_modules/bible-reading-plans/server/migrations"
+    }
+  ],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1", "simple": { "limit": 60, "period": 60 } }],
+  // deletes progress that nobody has used for two years
+  "triggers": { "crons": ["0 3 1 * *"] }
+}

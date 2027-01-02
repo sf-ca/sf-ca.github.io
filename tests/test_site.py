@@ -7,7 +7,7 @@ def test_site(tmp_path):
     root = tmp_path / "site"
     site.build(root, 2026, "https://example.org")
     for lang in LANGS:
-        page = (root / "bible" / lang / "index.html").read_text(encoding="utf-8")
+        page = (root / lang / "index.html").read_text(encoding="utf-8")
         days = re.findall(r'<li id="d([\d-]+)"', page)
         assert len(days) == len(set(days)) == 365 + 365 + 366
         assert days == sorted(days)
@@ -24,7 +24,7 @@ def test_site(tmp_path):
         # `open/` accepts every passage
         links = re.findall(r'href="https://biblia\.com/bible/([^"]+)"', page)
         assert links and all(re.fullmatch(r"[\w-]+/[\w.-]+", link) for link in links)
-        assert f"cid=webcal%3A%2F%2Fexample.org%2Fbible%2F{lang}.ics" in page
+        assert f"cid=webcal%3A%2F%2Fexample.org%2F{lang}.ics" in page
         # every file the page refers to exists; only 2027 has a study plan
         files = re.findall(r'(?:href="|url\()(\.\./[^")]+)', page)
         assert f"../2027-{lang}.pdf" in files
@@ -33,7 +33,7 @@ def test_site(tmp_path):
         assert f"../app/#{lang}" in files
         # the app is built on its own
         files = [name for name in files if not name.startswith("../app/")]
-        assert all((root / "bible" / lang / name).exists() for name in files)
+        assert all((root / lang / name).exists() for name in files)
 
 
 def test_year_without_a_study_plan(tmp_path):
@@ -41,7 +41,7 @@ def test_year_without_a_study_plan(tmp_path):
     root = tmp_path / "site"
     site.build(root, 2100, "https://example.org")
     for lang in LANGS:
-        page = (root / "bible" / lang / "index.html").read_text(encoding="utf-8")
+        page = (root / lang / "index.html").read_text(encoding="utf-8")
         assert page.count('<p class="soon">') == 1
         assert page.count("<li id=") == 365 * 3
         assert "<aside" not in page and ".pdf" not in page.split("<script>")[0]

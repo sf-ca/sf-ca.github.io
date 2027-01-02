@@ -8,4 +8,5 @@ __pycache__/
 *.ics
 build/
 node_modules/
+.wrangler/
 .pytest_cache/

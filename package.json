@@ -2,6 +2,9 @@
   "name": "sfca-bible-app",
   "private": true,
   "dependencies": {
-    "bible-reading-plans": "https://github.com/ickc/bible-reading-plans/releases/download/v1.1.0/bible-reading-plans-1.1.0.tgz"
+    "bible-reading-plans": "https://github.com/ickc/bible-reading-plans/releases/download/v1.2.0/bible-reading-plans-1.2.0.tgz"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
   }
 }

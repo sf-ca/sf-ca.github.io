@@ -29,8 +29,11 @@ OPEN = """<!doctype html>
   if (/^[\\w-]+\\/[\\w.-]+$/.test(passage)) location.replace("https://biblia.com/bible/" + passage);
 </script>
 """
-#: The page in the language that the church's website embeds
-HOME = '<!doctype html><meta http-equiv="refresh" content="0; url=/bible/zh-Hant/">'
+#: Read by Cloudflare. The first page is in the language that the church's website embeds.
+#: `/bible/` is where everything was until January 2027.
+REDIRECTS = """/ /zh-Hant/ 302
+/bible/* /:splat 302
+"""
 
 
 def item_html(item: Item, lang: str) -> str:
@@ -123,17 +126,16 @@ def bibles_html(lang: str) -> str:
     )
 
 
-def build(root: Path, year: int, url: str) -> None:
+def build(out: Path, year: int, url: str) -> None:
     """Write the whole site, covering `year` and the years after it.
 
     A year can be printed once it has a study plan. The app that the page links to, in
     `app/`, is built on its own afterwards: see the tasks in pyproject.toml.
     """
-    if root.exists():
-        shutil.rmtree(root)
-    out = root / "bible"
+    if out.exists():
+        shutil.rmtree(out)
     out.mkdir(parents=True)
-    (root / "index.html").write_text(HOME, encoding="utf-8")
+    (out / "_redirects").write_text(REDIRECTS, encoding="utf-8")
     shutil.copytree(
         FONTS,
         out / "fonts",
@@ -166,7 +168,7 @@ def build(root: Path, year: int, url: str) -> None:
                     label = f"{words['print']} {y} {what} <small>{size}</small>"
                     prints.append(f'<a href="../{name}">{label}</a>')
                 sheets.append(f'<a href="../{study}">{words["print"]} {y}</a>')
-        webcal = f"webcal://{url.split('://', 1)[-1]}/bible/{lang}.ics"
+        webcal = f"webcal://{url.split('://', 1)[-1]}/{lang}.ics"
         google = "https://calendar.google.com/calendar/render?cid="
         text = Template(page).substitute(
             {f"t_{key}": value for key, value in TEXT[lang].items()},

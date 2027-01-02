@@ -1,13 +1,14 @@
 {
   "id": "sfca-bible-reading",
-  "path": "/bible/app/",
+  "path": "/app/",
+  "sync": "/sync/",
   "languages": [
     "zh-Hant",
     "en",
     "zh-Hans"
   ],
   "followDevice": true,
-  "source": "https://github.com/sf-ca/sf-ca.github.io",
+  "source": "https://github.com/sf-ca/bible-reading",
   "colors": {
     "accent": [
       "#1b6b6e",
@@ -24,7 +25,8 @@
       "short": "SFCA 讀經",
       "description": "三藩市基督教會的讀經進度，每年讀完聖經一遍。",
       "about": [
-        "三藩市基督教會的讀經進度，每年讀完聖經一遍：每天讀舊約，週一至週五加讀新約，週六和週日加讀詩篇。"
+        "三藩市基督教會的讀經進度，每年讀完聖經一遍：每天讀舊約，週一至週五加讀新約，週六和週日加讀詩篇。",
+        "若開始同步，加密後的進度會存放在三藩市基督教會設於 Cloudflare 的伺服器。若 24 個月沒有使用，進度會刪除。"
       ]
     },
     "en": {
@@ -32,7 +34,8 @@
       "short": "SFCA Bible",
       "description": "Follow the Bible reading plan of San Francisco Church Assembly.",
       "about": [
-        "The Bible reading plan of San Francisco Church Assembly goes through the Bible each year: the Old Testament every day, with the New Testament from Monday to Friday, and Psalms on Saturday and Sunday."
+        "The Bible reading plan of San Francisco Church Assembly goes through the Bible each year: the Old Testament every day, with the New Testament from Monday to Friday, and Psalms on Saturday and Sunday.",
+        "If you turn on sync, your progress is kept, encrypted, on a server of San Francisco Church Assembly at Cloudflare. It is deleted after two years without use."
       ]
     },
     "zh-Hans": {
@@ -40,7 +43,8 @@
       "short": "SFCA 读经",
       "description": "三藩市基督教会的读经进度，每年读完圣经一遍。",
       "about": [
-        "三藩市基督教会的读经进度，每年读完圣经一遍：每天读旧约，周一至周五加读新约，周六和周日加读诗篇。"
+        "三藩市基督教会的读经进度，每年读完圣经一遍：每天读旧约，周一至周五加读新约，周六和周日加读诗篇。",
+        "若开始同步，加密后的进度会存放在三藩市基督教会设于 Cloudflare 的服务器。若 24 个月没有使用，进度会删除。"
       ]
     }
   },
