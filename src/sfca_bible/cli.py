@@ -88,7 +88,7 @@ def main() -> int:
     command = commands.add_parser("site", help="write the web page and its feeds")
     command.add_argument("--year", type=int, default=date.today().year)
     command.add_argument("--out", type=Path, default=Path("build/site"))
-    command.add_argument("--url", default="https://sf-ca.github.io")
+    command.add_argument("--url", default="https://reading.sf-ca.org")
     command.set_defaults(run=write_site)
 
     args = parser.parse_args()

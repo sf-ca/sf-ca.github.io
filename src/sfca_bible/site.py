@@ -29,7 +29,8 @@ OPEN = """<!doctype html>
   if (/^[\\w-]+\\/[\\w.-]+$/.test(passage)) location.replace("https://biblia.com/bible/" + passage);
 </script>
 """
-HOME = '<!doctype html><meta http-equiv="refresh" content="0; url=https://sf-ca.org/">'
+#: The page in the language that the church's website embeds
+HOME = '<!doctype html><meta http-equiv="refresh" content="0; url=/bible/zh-Hant/">'
 
 
 def item_html(item: Item, lang: str) -> str:

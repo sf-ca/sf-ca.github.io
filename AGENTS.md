@@ -48,8 +48,8 @@ page), `fonts/`, `cli.py`. `app/` has the settings of the app.
 - If a test reports a missing character, run `pixi run fonts`.
 - The app is made with a library, `ickc/bible-reading-plans`, pinned in `package.json`. Fix the
   app there, not here. `app/app.json` is ours.
-- The app stays at `/bible/app/`: its address is where a Home Screen app and its offline copy
-  belong. Its `id` names the saved progress of readers: never change it. Progress has a bit for
+- The app stays at `https://reading.sf-ca.org/bible/app/`: its address is where a Home Screen app,
+  its offline copy and the saved progress belong. Its `id` names the saved progress of readers: never change it. Progress has a bit for
   each track in the order of `app.json`: never reorder them.
 - The library repeats `plan.reading` in JavaScript; a test compares them for 2020 to 2050.
 - Passages in the app are ordinary links, unlike those on the page: only then does iOS open the

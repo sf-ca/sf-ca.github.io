@@ -5,24 +5,25 @@ The Bible reading and Bible study plans of
 Chinese and Simplified Chinese. The plans are text files. A small Python package
 turns them into:
 
-- a web page with a month, a list and a Bible study view: [English](https://sf-ca.github.io/bible/en/),
-  [繁體](https://sf-ca.github.io/bible/zh-Hant/),
-  [简体](https://sf-ca.github.io/bible/zh-Hans/)
+- a web page with a month, a list and a Bible study view: [English](https://reading.sf-ca.org/bible/en/),
+  [繁體](https://reading.sf-ca.org/bible/zh-Hant/),
+  [简体](https://reading.sf-ca.org/bible/zh-Hans/)
 - a calendar to print, one month to an A5 page
 - the Bible study schedule to print, on one A5 page, in black only
 - a calendar feed (`.ics`) to subscribe to
-- an [app](https://sf-ca.github.io/bible/app/) to tick off the daily reading
+- an [app](https://reading.sf-ca.org/bible/app/) to tick off the daily reading
 
 English readers can choose which Bible the passages link to. The list comes from
 [biblia.com](https://biblia.com/bible/) each time the site is published.
 
 The page and the feed cover this year and the two after it. Every push to `main`
-publishes the site.
+publishes the site, with GitHub Pages, at <https://reading.sf-ca.org>. That address is set in the
+settings of this repository, not in a file; `sf-ca.github.io` redirects to it.
 
 ## Embed the page
 
 ```html
-<iframe src="https://sf-ca.github.io/bible/zh-Hant/" title="聖經進度 Bible Plan"
+<iframe src="https://reading.sf-ca.org/bible/zh-Hant/" title="聖經進度 Bible Plan"
   style="width:100%;height:740px;border:0"></iframe>
 ```
 
@@ -50,7 +51,7 @@ weekdays.
 
 ## The app
 
-<https://sf-ca.github.io/bible/app/> is a web app to tick off the daily reading, for phones
+<https://reading.sf-ca.org/bible/app/> is a web app to tick off the daily reading, for phones
 first. It is made with [bible-reading-plans](https://github.com/ickc/bible-reading-plans), whose
 README explains its links, its Bibles and how progress is kept. `app/app.json` has what is ours:
 the words, the colours, and which plan in `data/reading/` is read on which days.
