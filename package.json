@@ -1,0 +1,7 @@
+{
+  "name": "sfca-bible-app",
+  "private": true,
+  "dependencies": {
+    "bible-reading-plans": "https://github.com/ickc/bible-reading-plans/releases/download/v1.0.0/bible-reading-plans-1.0.0.tgz"
+  }
+}

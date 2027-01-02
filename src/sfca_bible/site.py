@@ -9,7 +9,7 @@ from pathlib import Path
 from string import Template
 from urllib.parse import quote
 
-from . import LANGS, app, ics, pdf, plan
+from . import LANGS, ics, pdf, plan
 from .bible import FIRST, Review, versions
 from .fonts import FONTS
 from .plan import Item
@@ -125,7 +125,8 @@ def bibles_html(lang: str) -> str:
 def build(root: Path, year: int, url: str) -> None:
     """Write the whole site, covering `year` and the years after it.
 
-    A year can be printed once it has a study plan.
+    A year can be printed once it has a study plan. The app that the page links to, in
+    `app/`, is built on its own afterwards: see the tasks in pyproject.toml.
     """
     if root.exists():
         shutil.rmtree(root)
@@ -140,7 +141,6 @@ def build(root: Path, year: int, url: str) -> None:
         ],
     )
     page = files("sfca_bible").joinpath("page.html").read_text(encoding="utf-8")
-    app.build(out / "app")
     (out / "open").mkdir()
     (out / "open" / "index.html").write_text(OPEN, encoding="utf-8")
     years = range(year, year + AHEAD + 1)

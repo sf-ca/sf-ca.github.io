@@ -19,9 +19,7 @@ Read [README.md](README.md) first. This repository is public, and a push to
 on which day), `text.py` (words in each language), `ics.py` (calendar files),
 `pdf.py` with `calendar.typ` and
 `study.typ` (prints, with Typst), `site.py` and `page.html` (web
-page), `app.py` and `app/` (the app: `plan.js` has the days and links, `text.js` its words in
-each language, `store.js` the state and merging, `sync.js` the gist, `app.js` the page, `sw.js` offline use), `fonts/`, `cli.py`.
-`tests/app/` has the tests of the app in JavaScript.
+page), `fonts/`, `cli.py`. `app/` has the settings of the app.
 
 ## Facts that are easy to get wrong
 
@@ -48,22 +46,14 @@ each language, `store.js` the state and merging, `sync.js` the gist, `app.js` th
   phone in December 2026; a desktop browser cannot test it. Links in the calendar feed
   are direct and do open in Logos, which is fine: NKJV and ESV load there.
 - If a test reports a missing character, run `pixi run fonts`.
-- The app stays at `/bible/app/`: its address is where a Home Screen app and its offline
-  copy belong. Everything on `sf-ca.github.io` shares one storage, so its keys start with
-  `sfca-reading`.
-- Saved progress in the app must survive every change: `done` has a bit for each of the two
-  readings of a date (1: New Testament or Psalms, 2: Old Testament). Never change that, the
-  `id` of a Bible in `data/app-bibles.csv`, or the keys and file name it is saved under. If
-  the format must change, raise `VERSION` in `store.js` and go on reading the old one.
-- The words of the app are in `app/text.js`, never in `index.html`. After changing the Chinese,
-  run `pixi run fonts`. "English" at the top must stay readable in every language.
-- `renumber` in `plan.js` knows only the passages of this plan. If `data/reading/` changes,
-  check those of Psalms and Job in the Vulgate and the Synodal Bible again.
-- `plan.js` repeats `plan.reading` in JavaScript; a test compares them for 2020 to 2050.
-- Passages in the app must be ordinary links, unlike those on the page: only then does iOS
-  open the Logos app.
-- WebKit may lack system libraries on a local Linux machine; CI runs the browser tests in
-  both engines, and publishes only if they pass.
+- The app is made with a library, `ickc/bible-reading-plans`, pinned in `package.json`. Fix the
+  app there, not here. `app/app.json` is ours.
+- The app stays at `/bible/app/`: its address is where a Home Screen app and its offline copy
+  belong. Its `id` names the saved progress of readers: never change it. Progress has a bit for
+  each track in the order of `app.json`: never reorder them.
+- The library repeats `plan.reading` in JavaScript; a test compares them for 2020 to 2050.
+- Passages in the app are ordinary links, unlike those on the page: only then does iOS open the
+  Logos app.
 - "Today" on the page is the date in San Francisco, not the visitor's.
 - GitHub stops the monthly schedule after 60 days without activity in a public
   repository. That is harmless as long as something is pushed once a year, such

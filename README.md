@@ -50,26 +50,17 @@ weekdays.
 
 ## The app
 
-<https://sf-ca.github.io/bible/app/> is a web app, for phones first. It can be added to
-the Home Screen and works offline. It is adapted from the
-[Navigators reading plan app](https://github.com/ickc/navigators-bible-reading-plan), whose
-README explains its links, its Bibles and sync in full. In short:
+<https://sf-ca.github.io/bible/app/> is a web app to tick off the daily reading, for phones
+first. It is made with [bible-reading-plans](https://github.com/ickc/bible-reading-plans), whose
+README explains its links, its Bibles and how progress is kept. `app/app.json` has what is ours:
+the words, the colours, and which plan in `data/reading/` is read on which days.
 
-- It has the daily reading only, not the Bible study.
-- It begins in Traditional Chinese, or in the language of the page it was opened from; the
-  row at the top switches to English or Simplified Chinese. Until the reader chooses a
-  Bible, it follows that language. The names of the books are in the language of the Bible.
-- Progress is kept on the device. A reader can back it up to a file, or sync it through a
-  secret gist, `sfca-bible-reading.json`, of their own GitHub account. Nothing is sent to
-  the church.
-- Passages are ordinary links that the Logos app opens on an iPhone, or else biblia.com.
-  Those under "In your Logos library" open at `ref.ly/logosres/…`. The LSB and three Bibles
-  that number the psalms differently are in both lists, as biblia.com is free for anyone;
-  the app converts the numbers in links to biblia.com. "Logos on the web" opens
-  `app.logos.com/books/…`, where the New Testament starts at book 61.
+It has the daily reading only, not the Bible study. It begins in Traditional Chinese, or in the
+language of the page it was opened from. It works out the days of any year by itself, so it needs
+nothing in a new year.
 
-`src/sfca_bible/app.py` builds it from `src/sfca_bible/app/`. It works out the days of any
-year by itself, so it needs nothing in a new year.
+To move to a new version of the library, run `pixi run npm install <address of the package>`,
+then `pixi run test` and look at the app.
 
 ## Develop
 
@@ -81,8 +72,6 @@ pixi run serve       # preview the site on this computer
 pixi run pdf 2027    # write build/pdf/2027-*.pdf, calendars and study schedules
 pixi run ics 2027    # write build/ics/2027/*.ics
 pixi run test
-pixi run browser       # once, to install a browser for the next one
-pixi run test-browser  # use the app in it
 ```
 
 | File | Content |
@@ -91,8 +80,8 @@ pixi run test-browser  # use the app in it
 | `data/reading/splits.csv` | which reading to split in two when a year has more days |
 | `data/study/` | the study plan of each year, and what its printed sheet adds |
 | `data/bibles.csv` | the Bibles on biblia.com, and their names in its links; `pixi run bibles` refreshes it |
-| `data/app-bibles.csv` | the Bibles offered in the app: `biblia` and `logos` are their names in links, `numbering` is for those with other psalm numbers, and the first of each language is the default |
-| `data/books.csv` | book names, also in the other languages of the app, abbreviations, [biblia.com](https://biblia.com) names, and verses in each chapter |
+| `app/app.json` | the words, colours and tracks of the app |
+| `data/books.csv` | book names, abbreviations, [biblia.com](https://biblia.com) names, and verses in each chapter |
 
 The fonts are subsets of EB Garamond and Noto Serif, under the SIL Open Font
 License (`src/sfca_bible/fonts/OFL-*.txt`).

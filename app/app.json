@@ -1,0 +1,79 @@
+{
+  "id": "sfca-bible-reading",
+  "path": "/bible/app/",
+  "languages": [
+    "zh-Hant",
+    "en",
+    "zh-Hans"
+  ],
+  "source": "https://github.com/sf-ca/sf-ca.github.io",
+  "colors": {
+    "accent": [
+      "#1b6b6e",
+      "#7cc4c4"
+    ],
+    "tint": [
+      "#eef5f4",
+      "#1b302f"
+    ]
+  },
+  "text": {
+    "zh-Hant": {
+      "title": "三藩市基督教會 讀經",
+      "short": "SFCA 讀經",
+      "description": "三藩市基督教會的讀經進度，每年讀完聖經一遍。",
+      "about": [
+        "三藩市基督教會的讀經進度，每年讀完聖經一遍：每天讀舊約，週一至週五加讀新約，週六和週日加讀詩篇。"
+      ]
+    },
+    "en": {
+      "title": "SFCA Bible Reading",
+      "short": "SFCA Bible",
+      "description": "Follow the Bible reading plan of San Francisco Church Assembly.",
+      "about": [
+        "The Bible reading plan of San Francisco Church Assembly goes through the Bible each year: the Old Testament every day, with the New Testament from Monday to Friday, and Psalms on Saturday and Sunday."
+      ]
+    },
+    "zh-Hans": {
+      "title": "三藩市基督教会 读经",
+      "short": "SFCA 读经",
+      "description": "三藩市基督教会的读经进度，每年读完圣经一遍。",
+      "about": [
+        "三藩市基督教会的读经进度，每年读完圣经一遍：每天读旧约，周一至周五加读新约，周六和周日加读诗篇。"
+      ]
+    }
+  },
+  "links": [
+    {
+      "url": "https://sf-ca.org/bible-reading",
+      "text": {
+        "zh-Hant": "月曆及查經進度",
+        "en": "Calendar and Bible study schedule",
+        "zh-Hans": "月历及查经进度"
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "readings": "../data/reading/nt.txt",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "readings": "../data/reading/psalms.txt",
+      "weekdays": [
+        0,
+        6
+      ]
+    },
+    {
+      "readings": "../data/reading/ot.txt"
+    }
+  ],
+  "splits": "../data/reading/splits.csv"
+}

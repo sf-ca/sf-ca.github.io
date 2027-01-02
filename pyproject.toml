@@ -43,12 +43,14 @@ sfca-bible = { path = ".", editable = true }
 check = { cmd = "sfca-bible check", description = "Validate a year's plans before publishing (args: YEAR)" }
 ics = { cmd = "sfca-bible ics", description = "Write a year's calendar files to build/ics/YEAR (args: YEAR)" }
 pdf = { cmd = "sfca-bible pdf", description = "Write a year's A5 prints, the calendar and the one-page study schedule, to build/pdf (args: YEAR)" }
-site = { cmd = "sfca-bible site", description = "Write the web page and its calendar feeds to build/site (args: [--year YEAR])" }
+library = { cmd = "npm ci", inputs = ["package.json", "package-lock.json"], outputs = ["node_modules/.package-lock.json"], description = "Install the library that the app is made with" }
+page = { cmd = "sfca-bible site", description = "Write the web page and its calendar feeds to build/site (args: [--year YEAR])" }
+app = { cmd = "npx bible-reading-plans build app --out build/site/bible/app", depends-on = ["library", "page"], description = "Add the reading app to build/site" }
+site = { depends-on = ["page", "app"], description = "Write everything that is published to build/site" }
+check-app = { cmd = "npx bible-reading-plans check app", depends-on = ["library"], description = "Check that the reading plan of the app covers the whole Bible in every year" }
 serve = { cmd = "python -m http.server --directory build/site 8000", depends-on = ["site"], description = "Preview the web page at http://localhost:8000/bible/en/" }
 fonts = { cmd = "python scripts/build_fonts.py", description = "Rebuild the font subsets, when the tests report a missing character" }
 bibles = { cmd = "python scripts/update_bibles.py", description = "Refresh the Bible versions to choose from, from biblia.com" }
-test = { cmd = "pytest -q", description = "Run the tests, except those in a browser" }
-browser = { cmd = "npm ci && npm run browser", cwd = "tests/app", description = "Install a browser for the tests of the app (ENGINE=webkit for the engine of Safari)" }
-test-browser = { cmd = "node --test e2e.js", cwd = "tests/app", depends-on = ["site"], description = "Use the app in a browser; run `pixi run browser` once before. SHOTS=<existing folder> saves screenshots" }
+test = { cmd = "pytest -q", depends-on = ["library"], description = "Run the tests" }
 fmt = { cmd = "ruff check --fix . && ruff format .", description = "Lint and format the code" }
 lint = { cmd = "ruff check . && ruff format --check .", description = "Check the code without changing it" }
