@@ -79,8 +79,8 @@ TEXT = {
         "google": "Google Calendar",
         "apple": "Apple Calendar, Outlook",
         "download": "Download .ics file",
-        "app": "Bible reading app",
-        "app_about": "to tick off what you have read",
+        "app": "App",
+        "app_about": "Tick off what you have read",
     },
     "zh-Hant": {
         "church": "三藩市基督教會",
@@ -103,7 +103,7 @@ TEXT = {
         "google": "Google 日曆",
         "apple": "Apple 日曆、Outlook",
         "download": "下載 .ics 檔案",
-        "app": "讀經應用程式",
+        "app": "App",
         "app_about": "標記每天讀過的經文",
     },
     "zh-Hans": {
@@ -127,7 +127,7 @@ TEXT = {
         "google": "Google 日历",
         "apple": "Apple 日历、Outlook",
         "download": "下载 .ics 文件",
-        "app": "读经应用",
+        "app": "App",
         "app_about": "标记每天读过的经文",
     },
 }

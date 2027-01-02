@@ -103,7 +103,8 @@
 
   /* on a phone, a month is numbers only, with the chosen day below */
   @media (max-width: 43rem) {
-    nav { gap: .85rem }
+    header > div { column-gap: .6rem }
+    nav { gap: .7rem }
     nav > *, summary, button { font-size: .95rem }
     .move, .choices { flex: 1 0 100% }
     .move { gap: 0 }
@@ -164,10 +165,6 @@
   blockquote footer a { margin-right: .35rem }
   .lord { font-variant-caps: small-caps }
 
-  .app { border-top: 1px solid var(--line); margin-inline: clamp(.5rem, 2.5vw, 1.5rem); padding-block: .75rem 1rem; font-size: 1.0625rem }
-  .app a { color: var(--accent); font-weight: 600 }
-  .app span { color: var(--soft) }
-
   @media (min-width: 43.01rem) {
     /* January beside July */
     .only-study .year.has-study { display: grid; grid-template: auto repeat(6, auto) / 1fr 1fr; grid-auto-flow: column; column-gap: 3rem }
@@ -180,6 +177,7 @@
   <div>
     <nav>$languages</nav>
     <nav>
+      <a class="menu" href="../app/#$lang" target="_blank" rel="noopener" title="$t_app_about">$t_app</a>
       <details>
         <summary>$t_more</summary>
         <div>
@@ -214,7 +212,6 @@ $soon
 $years
 </main>
 $verses
-<p class="app"><a href="../app/#$lang" target="_blank" rel="noopener">$t_app</a> <span>$t_app_about</span></p>
 <script>
   const $$ = id => document.getElementById(id), all = selector => [...document.querySelectorAll(selector)];
   const main = document.querySelector("main"), sections = all("section"), select = $$("go");
