@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; object-src 'none'">
+<title>三藩市基督教會 讀經</title>
+<meta name="description" content="三藩市基督教會的讀經進度。The Bible reading plan of San Francisco Church Assembly.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111413" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="SFCA 讀經">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<!-- app.js fills in data-text, and data-label as the aria-label, from text.js -->
+<nav id="languages" data-label="languages">
+  <button lang="en">English</button>
+  <button lang="zh-Hant">繁體</button>
+  <button lang="zh-Hans">简体</button>
+</nav>
+<header id="top">
+  <button id="bible" aria-haspopup="dialog"></button>
+  <nav id="tabs" data-label="views">
+    <button data-view="schedule" data-text="schedule"></button>
+    <button data-view="week" data-text="week"></button>
+    <button data-view="month" data-text="month"></button>
+  </nav>
+  <span id="status" role="status"></span>
+  <button id="open-settings" data-text="settings"></button>
+</header>
+
+<p id="error" class="notice late" role="alert" data-text="error" hidden></p>
+<p id="install" class="notice" data-text="install" hidden></p>
+<p id="sync-error" class="notice late" role="alert" hidden><span data-text="syncStopped"></span> <button id="fix-sync" data-text="newToken"></button></p>
+<p id="nudge" class="notice" hidden><span data-text="nudge"></span> <button id="nudge-backup" data-text="backUp"></button></p>
+
+<main id="main"></main>
+
+<dialog id="bibles" aria-labelledby="bibles-title">
+  <form method="dialog" class="row"><h1 id="bibles-title" data-text="bible"></h1><button data-text="done"></button></form>
+  <label class="row" for="language"><span data-text="bibleLanguage"></span> <select id="language"></select></label>
+  <div id="bible-list"></div>
+  <p data-text="bibleNote"></p>
+</dialog>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <form method="dialog" class="row"><h1 id="settings-title" data-text="settings"></h1><button data-text="done"></button></form>
+
+  <fieldset id="opener">
+    <legend data-text="opener"></legend>
+    <label><input type="radio" name="opener" value="app"><span data-text="logosApp"></span></label>
+    <label><input type="radio" name="opener" value="web"><span data-text="logosWeb"></span></label>
+  </fieldset>
+  <p data-text="openerNote"></p>
+
+  <label class="row" for="start"><span data-text="start"></span> <input type="date" id="start" required></label>
+  <p data-text="startNote"></p>
+
+  <h2 data-text="sync"></h2>
+  <form id="connect">
+    <p data-text="syncAbout"></p>
+    <ol>
+      <li><a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=SFCA%20Bible%20reading" target="_blank" rel="noopener" data-text="createToken"></a><span data-text="createTokenHow"></span></li>
+      <li data-text="paste"></li>
+    </ol>
+    <div class="buttons">
+      <input id="token" type="password" data-label="token" placeholder="ghp_…" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      <button id="connect-button" data-text="connect"></button>
+    </div>
+    <p id="connect-result" role="status"></p>
+  </form>
+  <div id="connected" hidden>
+    <p id="synced" role="status"></p>
+    <p><span data-text="syncsTo"></span><a id="gist" target="_blank" rel="noopener" data-text="yourGist"></a><span data-text="syncsToEnd"></span></p>
+    <div class="buttons">
+      <button id="sync" data-text="syncNow"></button>
+      <button id="disconnect" data-text="disconnect"></button>
+    </div>
+  </div>
+
+  <h2 data-text="backupFile"></h2>
+  <p data-text="backupAbout"></p>
+  <div class="buttons">
+    <button id="backup" data-text="backUp"></button>
+    <label class="button"><span data-text="restore"></span><input type="file" id="restore" accept=".json,application/json"></label>
+  </div>
+  <p id="last"></p>
+  <p id="restored" role="status"></p>
+
+  <h2 data-text="about"></h2>
+  <p data-text="aboutPlan"></p>
+  <p><a href="https://sf-ca.org/bible-reading" target="_blank" rel="noopener" data-text="calendar"></a> · <a href="https://github.com/sf-ca/sf-ca.github.io" target="_blank" rel="noopener" data-text="source"></a></p>
+</dialog>
+</body>
+</html>

@@ -164,6 +164,10 @@
   blockquote footer a { margin-right: .35rem }
   .lord { font-variant-caps: small-caps }
 
+  .app { border-top: 1px solid var(--line); margin-inline: clamp(.5rem, 2.5vw, 1.5rem); padding-block: .75rem 1rem; font-size: 1.0625rem }
+  .app a { color: var(--accent); font-weight: 600 }
+  .app span { color: var(--soft) }
+
   @media (min-width: 43.01rem) {
     /* January beside July */
     .only-study .year.has-study { display: grid; grid-template: auto repeat(6, auto) / 1fr 1fr; grid-auto-flow: column; column-gap: 3rem }
@@ -210,6 +214,7 @@ $soon
 $years
 </main>
 $verses
+<p class="app"><a href="../app/#$lang" target="_blank" rel="noopener">$t_app</a> <span>$t_app_about</span></p>
 <script>
   const $$ = id => document.getElementById(id), all = selector => [...document.querySelectorAll(selector)];
   const main = document.querySelector("main"), sections = all("section"), select = $$("go");

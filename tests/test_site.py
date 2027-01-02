@@ -30,7 +30,9 @@ def test_site(tmp_path):
         assert f"../2027-{lang}.pdf" in files
         assert files.count(f"../2027-bible-study-{lang}.pdf") == 2
         assert not any("2026" in name for name in files)
-        assert all((root / "bible" / lang / name).exists() for name in files)
+        assert f"../app/#{lang}" in files
+        paths = [name.split("#")[0] for name in files]
+        assert all((root / "bible" / lang / path).exists() for path in paths)
 
 
 def test_year_without_a_study_plan(tmp_path):

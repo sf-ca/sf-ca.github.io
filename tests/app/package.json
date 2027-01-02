@@ -1,0 +1,11 @@
+{
+  "name": "sfca-bible-app-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "browser": "playwright install ${ENGINE:-chromium}"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

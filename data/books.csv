@@ -1,67 +1,67 @@
-en,zh-Hant,zh-Hans,en_abbrev,zh-Hant_abbrev,zh-Hans_abbrev,biblia,verses
-Genesis,創世記,创世记,Gen,創,创,Ge,31 25 24 26 32 22 24 22 29 32 32 20 18 24 21 16 27 33 38 18 34 24 20 67 34 35 46 22 35 43 55 32 20 31 29 43 36 30 23 23 57 38 34 34 28 34 31 22 33 26
-Exodus,出埃及記,出埃及记,Exo,出,出,Ex,22 25 22 31 23 30 25 32 35 29 10 51 22 31 27 36 16 27 25 26 36 31 33 18 40 37 21 43 46 38 18 35 23 35 35 38 29 31 43 38
-Leviticus,利未記,利未记,Lev,利,利,Le,17 16 17 35 19 30 38 36 24 20 47 8 59 57 33 34 16 30 37 27 24 33 44 23 55 46 34
-Numbers,民數記,民数记,Num,民,民,Nu,54 34 51 49 31 27 89 26 23 36 35 16 33 45 41 50 13 32 22 29 35 41 30 25 18 65 23 31 40 16 54 42 56 29 34 13
-Deuteronomy,申命記,申命记,Deu,申,申,Dt,46 37 29 49 33 25 26 20 29 22 32 32 18 29 23 22 20 22 21 20 23 30 25 22 19 19 26 68 29 20 30 52 29 12
-Joshua,約書亞記,约书亚记,Jos,書,书,Jos,18 24 17 24 15 27 26 35 27 43 23 24 33 15 63 10 18 28 51 9 45 34 16 33
-Judges,士師記,士师记,Jug,士,士,Jdg,36 23 31 24 31 40 25 35 57 18 40 15 25 20 20 31 13 31 30 48 25
-Ruth,路得記,路得记,Rut,得,得,Ru,22 23 18 22
-1 Samuel,撒母耳記上,撒母耳记上,1Sa,撒上,撒上,1Sa,28 36 21 22 12 21 17 22 27 27 15 25 23 52 35 23 58 30 24 42 15 23 29 22 44 25 12 25 11 31 13
-2 Samuel,撒母耳記下,撒母耳记下,2Sa,撒下,撒下,2Sa,27 32 39 12 25 23 29 18 13 19 27 31 39 33 37 23 29 33 43 26 22 51 39 25
-1 Kings,列王紀上,列王纪上,1Ki,王上,王上,1Ki,53 46 28 34 18 38 51 66 28 29 43 33 34 31 34 34 24 46 21 43 29 53
-2 Kings,列王紀下,列王纪下,2Ki,王下,王下,2Ki,18 25 27 44 27 33 20 29 37 36 21 21 25 29 38 20 41 37 37 21 26 20 37 20 30
-1 Chronicles,歷代志上,历代志上,1Ch,代上,代上,1Ch,54 55 24 43 26 81 40 40 44 14 47 40 14 17 29 43 27 17 19 8 30 19 32 31 31 32 34 21 30
-2 Chronicles,歷代志下,历代志下,2Ch,代下,代下,2Ch,17 18 17 22 14 42 22 18 31 19 23 16 22 15 19 14 19 34 11 37 20 12 21 27 28 23 9 27 36 27 21 33 25 33 27 23
-Ezra,以斯拉記,以斯拉记,Ezr,拉,拉,Ezr,11 70 13 24 17 22 28 36 15 44
-Nehemiah,尼希米記,尼希米记,Neh,尼,尼,Ne,11 20 32 23 19 19 73 18 38 39 36 47 31
-Esther,以斯帖記,以斯帖记,Est,斯,斯,Es,22 23 15 17 14 14 10 17 32 3
-Job,約伯記,约伯记,Job,伯,伯,Job,22 13 26 21 27 30 21 22 35 22 20 25 28 22 35 22 16 21 29 29 34 30 17 25 6 14 23 28 25 31 40 22 33 37 16 33 24 41 30 24 34 17
-Psalms,詩篇,诗篇,Psm,詩,诗,Ps,6 12 8 8 12 10 17 9 20 18 7 8 6 7 5 11 15 50 14 9 13 31 6 10 22 12 14 9 11 12 24 11 22 22 28 12 40 22 13 17 13 11 5 26 17 11 9 14 20 23 19 9 6 7 23 13 11 11 17 12 8 12 11 10 13 20 7 35 36 5 24 20 28 23 10 12 20 72 13 19 16 8 18 12 13 17 7 18 52 17 16 15 5 23 11 13 12 9 9 5 8 28 22 35 45 48 43 13 31 7 10 10 9 8 18 19 2 29 176 7 8 9 4 8 5 6 5 6 8 8 3 18 3 3 21 26 9 8 24 13 10 7 12 15 21 10 20 14 9 6
-Proverbs,箴言,箴言,Pro,箴,箴,Pr,33 22 35 27 23 35 27 36 18 32 31 28 25 35 33 33 28 24 29 30 31 29 35 34 28 28 27 28 27 33 31
-Ecclesiastes,傳道書,传道书,Ecc,傳,传,Ec,18 26 22 16 20 12 29 17 18 20 10 14
-Song of Solomon,雅歌,雅歌,Son,歌,歌,So,17 17 11 16 16 13 13 14
-Isaiah,以賽亞書,以赛亚书,Isa,賽,赛,Is,31 22 26 6 30 13 25 22 21 34 16 6 22 32 9 14 14 7 25 6 17 25 18 23 12 21 13 29 24 33 9 20 24 17 10 22 38 22 8 31 29 25 28 28 25 13 15 22 26 11 23 15 12 17 13 12 21 14 21 22 11 12 19 12 25 24
-Jeremiah,耶利米書,耶利米书,Jer,耶,耶,Je,19 37 25 31 31 30 34 22 26 25 23 17 27 22 21 21 27 23 15 18 14 30 40 10 38 24 22 17 32 24 40 44 26 22 19 32 21 28 18 16 18 22 13 30 5 28 7 47 39 46 64 34
-Lamentations,耶利米哀歌,耶利米哀歌,Lam,哀,哀,La,22 22 66 22 22
-Ezekiel,以西結書,以西结书,Eze,結,结,Eze,28 10 27 17 17 14 27 18 11 22 25 28 23 23 8 63 24 32 14 49 32 31 49 27 17 21 36 26 21 26 18 32 33 31 15 38 28 23 29 49 26 20 27 31 25 24 23 35
-Daniel,但以理書,但以理书,Dan,但,但,Da,21 49 30 37 31 28 28 27 27 21 45 13
-Hosea,何西阿書,何西阿书,Hos,何,何,Ho,11 23 5 19 15 11 16 14 17 15 12 14 16 9
-Joel,約珥書,约珥书,Joe,珥,珥,Joe,20 32 21
-Amos,阿摩司書,阿摩司书,Amo,摩,摩,Am,15 16 15 13 27 14 17 14 15
-Obadiah,俄巴底亞書,俄巴底亚书,Oba,俄,俄,Ob,21
-Jonah,約拿書,约拿书,Jon,拿,拿,Jon,17 10 10 11
-Micah,彌迦書,弥迦书,Mic,彌,弥,Mic,16 13 12 13 15 16 20
-Nahum,那鴻書,那鸿书,Nah,鴻,鸿,Na,15 13 19
-Habakkuk,哈巴谷書,哈巴谷书,Hab,哈,哈,Hab,17 20 19
-Zephaniah,西番雅書,西番雅书,Zep,番,番,Zep,18 15 20
-Haggai,哈該書,哈该书,Hag,該,该,Hag,15 23
-Zechariah,撒迦利亞書,撒迦利亚书,Zec,亞,亚,Zec,21 13 10 14 11 15 14 23 17 12 17 14 9 21
-Malachi,瑪拉基書,玛拉基书,Mal,瑪,玛,Mal,14 17 18 6
-Matthew,馬太福音,马太福音,Mat,太,太,Mt,25 23 17 25 48 34 29 34 38 42 30 50 58 36 39 28 27 35 30 34 46 46 39 51 46 75 66 20
-Mark,馬可福音,马可福音,Mak,可,可,Mk,45 28 35 41 43 56 37 38 50 52 33 44 37 72 47 20
-Luke,路加福音,路加福音,Luk,路,路,Lk,80 52 38 44 39 49 50 56 62 42 54 59 35 35 32 31 37 43 48 47 38 71 56 53
-John,約翰福音,约翰福音,Jhn,約,约,Jn,51 25 36 54 47 71 53 59 41 42 57 50 38 31 27 33 26 40 42 31 25
-Acts,使徒行傳,使徒行传,Act,徒,徒,Ac,26 47 26 37 42 15 60 40 43 48 30 25 52 28 41 40 34 28 41 38 40 30 35 27 27 32 44 31
-Romans,羅馬書,罗马书,Rom,羅,罗,Ro,32 29 31 25 21 23 25 39 33 21 36 21 14 23 33 27
-1 Corinthians,哥林多前書,哥林多前书,1Co,林前,林前,1Co,31 16 23 21 13 20 40 13 27 33 34 31 13 40 58 24
-2 Corinthians,哥林多後書,哥林多后书,2Co,林後,林后,2Co,24 17 18 18 21 18 16 24 15 18 33 21 14
-Galatians,加拉太書,加拉太书,Gal,加,加,Ga,24 21 29 31 26 18
-Ephesians,以弗所書,以弗所书,Eph,弗,弗,Eph,23 22 21 32 33 24
-Philippians,腓立比書,腓立比书,Phl,腓,腓,Php,30 30 21 23
-Colossians,歌羅西書,歌罗西书,Col,西,西,Col,29 23 25 18
-1 Thessalonians,帖撒羅尼迦前書,帖撒罗尼迦前书,1Ts,帖前,帖前,1Th,10 20 13 18 28
-2 Thessalonians,帖撒羅尼迦後書,帖撒罗尼迦后书,2Ts,帖後,帖后,2Th,12 17 18
-1 Timothy,提摩太前書,提摩太前书,1Ti,提前,提前,1Ti,20 15 16 16 25 21
-2 Timothy,提摩太後書,提摩太后书,2Ti,提後,提后,2Ti,18 26 17 22
-Titus,提多書,提多书,Tit,多,多,Tt,16 15 15
-Philemon,腓利門書,腓利门书,Phm,門,门,Phm,25
-Hebrews,希伯來書,希伯来书,Heb,來,来,Heb,14 18 19 16 14 20 28 13 28 39 40 29 25
-James,雅各書,雅各书,Jas,雅,雅,Jas,27 26 18 17 20
-1 Peter,彼得前書,彼得前书,1Pe,彼前,彼前,1Pe,25 25 22 19 14
-2 Peter,彼得後書,彼得后书,2Pe,彼後,彼后,2Pe,21 22 18
-1 John,約翰壹書,约翰壹书,1Jn,約一,约一,1Jn,10 29 24 21 21
-2 John,約翰貳書,约翰贰书,2Jn,約二,约二,2Jn,13
-3 John,約翰參書,约翰参书,3Jn,約三,约三,3Jn,15
-Jude,猶大書,犹大书,Jud,猶,犹,Jud,25
-Revelation,啟示錄,启示录,Rev,啟,启,Re,20 29 22 11 14 17 17 13 21 11 19 17 18 20 8 21 18 24 21 15 27 21
+en,zh-Hant,zh-Hans,en_abbrev,zh-Hant_abbrev,zh-Hans_abbrev,biblia,verses,ar,cs,de,es,fi,fr,hu,it,ko,la,nl,pt,ru,vi
+Genesis,創世記,创世记,Gen,創,创,Ge,31 25 24 26 32 22 24 22 29 32 32 20 18 24 21 16 27 33 38 18 34 24 20 67 34 35 46 22 35 43 55 32 20 31 29 43 36 30 23 23 57 38 34 34 28 34 31 22 33 26,التكوين,Genesis,1. Mose,Génesis,1. Mooseksen kirja,Genèse,1 Mózes,Genesi,창세기,Genesis,Genesis,Gênesis,Бытие,Sáng Thế Ký
+Exodus,出埃及記,出埃及记,Exo,出,出,Ex,22 25 22 31 23 30 25 32 35 29 10 51 22 31 27 36 16 27 25 26 36 31 33 18 40 37 21 43 46 38 18 35 23 35 35 38 29 31 43 38,الخروج,Exodus,2. Mose,Éxodo,2. Mooseksen kirja,Exode,2 Mózes,Esodo,출애굽기,Exodus,Exodus,Êxodo,Исход,Xuất Ê-díp-tô Ký
+Leviticus,利未記,利未记,Lev,利,利,Le,17 16 17 35 19 30 38 36 24 20 47 8 59 57 33 34 16 30 37 27 24 33 44 23 55 46 34,اللاويين,Leviticus,3. Mose,Levítico,3. Mooseksen kirja,Lévitique,3 Mózes,Levitico,레위기,Leviticus,Leviticus,Levítico,Левит,Lê-vi Ký
+Numbers,民數記,民数记,Num,民,民,Nu,54 34 51 49 31 27 89 26 23 36 35 16 33 45 41 50 13 32 22 29 35 41 30 25 18 65 23 31 40 16 54 42 56 29 34 13,العدد,Numeri,4. Mose,Números,4. Mooseksen kirja,Nombres,4 Mózes,Numeri,민수기,Numeri,Numeri,Números,Числа,Dân Số Ký
+Deuteronomy,申命記,申命记,Deu,申,申,Dt,46 37 29 49 33 25 26 20 29 22 32 32 18 29 23 22 20 22 21 20 23 30 25 22 19 19 26 68 29 20 30 52 29 12,التثنية,Deuteronomium,5. Mose,Deuteronomio,5. Mooseksen kirja,Deutéronome,5 Mózes,Deuteronomio,신명기,Deuteronomium,Deuteronomium,Deuteronômio,Второзаконие,Phục Truyền Luật Lệ Ký
+Joshua,約書亞記,约书亚记,Jos,書,书,Jos,18 24 17 24 15 27 26 35 27 43 23 24 33 15 63 10 18 28 51 9 45 34 16 33,يشوع,Jozue,Josua,Josué,Joosua,Josué,Józsué,Giosuè,여호수아,Josue,Jozua,Josué,Иисус Навин,Giô-suê
+Judges,士師記,士师记,Jug,士,士,Jdg,36 23 31 24 31 40 25 35 57 18 40 15 25 20 20 31 13 31 30 48 25,القضاة,Soudců,Richter,Jueces,Tuomarit,Juges,Bírák,Giudici,사사기,Judicum,Richteren,Juízes,Судей,Các Quan Xét
+Ruth,路得記,路得记,Rut,得,得,Ru,22 23 18 22,راعوث,Rút,Ruth,Rut,Ruut,Ruth,Ruth,Rut,룻기,Ruth,Ruth,Rute,Руфь,Ru-tơ
+1 Samuel,撒母耳記上,撒母耳记上,1Sa,撒上,撒上,1Sa,28 36 21 22 12 21 17 22 27 27 15 25 23 52 35 23 58 30 24 42 15 23 29 22 44 25 12 25 11 31 13,صموئيل الأول,1 Samuel,1. Samuel,1 Samuel,1. Samuelin kirja,1 Samuel,1 Sámuel,1 Samuele,사무엘상,I Regum,1 Samuel,1 Samuel,1 Царств,1 Sa-mu-ên
+2 Samuel,撒母耳記下,撒母耳记下,2Sa,撒下,撒下,2Sa,27 32 39 12 25 23 29 18 13 19 27 31 39 33 37 23 29 33 43 26 22 51 39 25,صموئيل الثاني,2 Samuel,2. Samuel,2 Samuel,2. Samuelin kirja,2 Samuel,2 Sámuel,2 Samuele,사무엘하,II Regum,2 Samuel,2 Samuel,2 Царств,2 Sa-mu-ên
+1 Kings,列王紀上,列王纪上,1Ki,王上,王上,1Ki,53 46 28 34 18 38 51 66 28 29 43 33 34 31 34 34 24 46 21 43 29 53,الملوك الأول,1 Královská,1. Könige,1 Reyes,1. Kuningasten kirja,1 Rois,1 Királyok,1 Re,열왕기상,III Regum,1 Koningen,1 Reis,3 Царств,1 Các Vua
+2 Kings,列王紀下,列王纪下,2Ki,王下,王下,2Ki,18 25 27 44 27 33 20 29 37 36 21 21 25 29 38 20 41 37 37 21 26 20 37 20 30,الملوك الثاني,2 Královská,2. Könige,2 Reyes,2. Kuningasten kirja,2 Rois,2 Királyok,2 Re,열왕기하,IV Regum,2 Koningen,2 Reis,4 Царств,2 Các Vua
+1 Chronicles,歷代志上,历代志上,1Ch,代上,代上,1Ch,54 55 24 43 26 81 40 40 44 14 47 40 14 17 29 43 27 17 19 8 30 19 32 31 31 32 34 21 30,أخبار الأيام الأول,1 Letopisů,1. Chronik,1 Crónicas,1. Aikakirja,1 Chroniques,1 Krónika,1 Cronache,역대상,I Paralipomenon,1 Kronieken,1 Crônicas,1 Паралипоменон,1 Sử Ký
+2 Chronicles,歷代志下,历代志下,2Ch,代下,代下,2Ch,17 18 17 22 14 42 22 18 31 19 23 16 22 15 19 14 19 34 11 37 20 12 21 27 28 23 9 27 36 27 21 33 25 33 27 23,أخبار الأيام الثاني,2 Letopisů,2. Chronik,2 Crónicas,2. Aikakirja,2 Chroniques,2 Krónika,2 Cronache,역대하,II Paralipomenon,2 Kronieken,2 Crônicas,2 Паралипоменон,2 Sử Ký
+Ezra,以斯拉記,以斯拉记,Ezr,拉,拉,Ezr,11 70 13 24 17 22 28 36 15 44,عزرا,Ezdráš,Esra,Esdras,Esra,Esdras,Ezsdrás,Esdra,에스라,Esdræ,Ezra,Esdras,Ездра,E-xơ-ra
+Nehemiah,尼希米記,尼希米记,Neh,尼,尼,Ne,11 20 32 23 19 19 73 18 38 39 36 47 31,نحميا,Nehemiáš,Nehemia,Nehemías,Nehemia,Néhémie,Nehémiás,Neemia,느헤미야,Nehemiæ,Nehemia,Neemias,Неемия,Nê-hê-mi
+Esther,以斯帖記,以斯帖记,Est,斯,斯,Es,22 23 15 17 14 14 10 17 32 3,أستير,Ester,Esther,Ester,Ester,Esther,Eszter,Ester,에스더,Esther,Esther,Ester,Есфирь,Ê-xơ-tê
+Job,約伯記,约伯记,Job,伯,伯,Job,22 13 26 21 27 30 21 22 35 22 20 25 28 22 35 22 16 21 29 29 34 30 17 25 6 14 23 28 25 31 40 22 33 37 16 33 24 41 30 24 34 17,أيوب,Job,Hiob,Job,Job,Job,Jób,Giobbe,욥기,Job,Job,Jó,Иов,Gióp
+Psalms,詩篇,诗篇,Psm,詩,诗,Ps,6 12 8 8 12 10 17 9 20 18 7 8 6 7 5 11 15 50 14 9 13 31 6 10 22 12 14 9 11 12 24 11 22 22 28 12 40 22 13 17 13 11 5 26 17 11 9 14 20 23 19 9 6 7 23 13 11 11 17 12 8 12 11 10 13 20 7 35 36 5 24 20 28 23 10 12 20 72 13 19 16 8 18 12 13 17 7 18 52 17 16 15 5 23 11 13 12 9 9 5 8 28 22 35 45 48 43 13 31 7 10 10 9 8 18 19 2 29 176 7 8 9 4 8 5 6 5 6 8 8 3 18 3 3 21 26 9 8 24 13 10 7 12 15 21 10 20 14 9 6,المزامير,Žalmy,Psalmen,Salmos,Psalmit,Psaumes,Zsoltárok,Salmi,시편,Psalmi,Psalmen,Salmos,Псалтирь,Thi Thiên
+Proverbs,箴言,箴言,Pro,箴,箴,Pr,33 22 35 27 23 35 27 36 18 32 31 28 25 35 33 33 28 24 29 30 31 29 35 34 28 28 27 28 27 33 31,الأمثال,Přísloví,Sprüche,Proverbios,Sananlaskut,Proverbes,Példabeszédek,Proverbi,잠언,Proverbia,Spreuken,Provérbios,Притчи,Châm Ngôn
+Ecclesiastes,傳道書,传道书,Ecc,傳,传,Ec,18 26 22 16 20 12 29 17 18 20 10 14,الجامعة,Kazatel,Prediger,Eclesiastés,Saarnaaja,Ecclésiaste,Prédikátor,Ecclesiaste,전도서,Ecclesiastes,Prediker,Eclesiastes,Екклесиаст,Truyền Đạo
+Song of Solomon,雅歌,雅歌,Son,歌,歌,So,17 17 11 16 16 13 13 14,نشيد الأنشاد,Píseň,Hohelied,Cantares,Korkea veisu,Cantique,Énekek éneke,Cantico,아가,Canticum Canticorum,Hooglied,Cântico dos Cânticos,Песнь Песней,Nhã Ca
+Isaiah,以賽亞書,以赛亚书,Isa,賽,赛,Is,31 22 26 6 30 13 25 22 21 34 16 6 22 32 9 14 14 7 25 6 17 25 18 23 12 21 13 29 24 33 9 20 24 17 10 22 38 22 8 31 29 25 28 28 25 13 15 22 26 11 23 15 12 17 13 12 21 14 21 22 11 12 19 12 25 24,إشعياء,Izaiáš,Jesaja,Isaías,Jesaja,Ésaïe,Ézsaiás,Isaia,이사야,Isaias,Jesaja,Isaías,Исаия,Ê-sai
+Jeremiah,耶利米書,耶利米书,Jer,耶,耶,Je,19 37 25 31 31 30 34 22 26 25 23 17 27 22 21 21 27 23 15 18 14 30 40 10 38 24 22 17 32 24 40 44 26 22 19 32 21 28 18 16 18 22 13 30 5 28 7 47 39 46 64 34,إرميا,Jeremiáš,Jeremia,Jeremías,Jeremia,Jérémie,Jeremiás,Geremia,예레미야,Jeremias,Jeremia,Jeremias,Иеремия,Giê-rê-mi
+Lamentations,耶利米哀歌,耶利米哀歌,Lam,哀,哀,La,22 22 66 22 22,مراثي إرميا,Pláč,Klagelieder,Lamentaciones,Valitusvirret,Lamentations,Jeremiás siralmai,Lamentazioni,예레미야애가,Lamentationes,Klaagliederen,Lamentações,Плач Иеремии,Ca Thương
+Ezekiel,以西結書,以西结书,Eze,結,结,Eze,28 10 27 17 17 14 27 18 11 22 25 28 23 23 8 63 24 32 14 49 32 31 49 27 17 21 36 26 21 26 18 32 33 31 15 38 28 23 29 49 26 20 27 31 25 24 23 35,حزقيال,Ezechiel,Hesekiel,Ezequiel,Hesekiel,Ézékiel,Ezékiel,Ezechiele,에스겔,Ezechiel,Ezechiël,Ezequiel,Иезекииль,Ê-xê-chi-ên
+Daniel,但以理書,但以理书,Dan,但,但,Da,21 49 30 37 31 28 28 27 27 21 45 13,دانيال,Daniel,Daniel,Daniel,Daniel,Daniel,Dániel,Daniele,다니엘,Daniel,Daniël,Daniel,Даниил,Đa-ni-ên
+Hosea,何西阿書,何西阿书,Hos,何,何,Ho,11 23 5 19 15 11 16 14 17 15 12 14 16 9,هوشع,Ozeáš,Hosea,Oseas,Hoosea,Osée,Hóseás,Osea,호세아,Osee,Hosea,Oseias,Осия,Ô-sê
+Joel,約珥書,约珥书,Joe,珥,珥,Joe,20 32 21,يوئيل,Joel,Joel,Joel,Jooel,Joël,Jóel,Gioele,요엘,Joël,Joël,Joel,Иоиль,Giô-ên
+Amos,阿摩司書,阿摩司书,Amo,摩,摩,Am,15 16 15 13 27 14 17 14 15,عاموس,Amos,Amos,Amós,Aamos,Amos,Ámós,Amos,아모스,Amos,Amos,Amós,Амос,A-mốt
+Obadiah,俄巴底亞書,俄巴底亚书,Oba,俄,俄,Ob,21,عوبديا,Abdiáš,Obadja,Abdías,Obadja,Abdias,Abdiás,Abdia,오바댜,Abdias,Obadja,Obadias,Авдий,Áp-đia
+Jonah,約拿書,约拿书,Jon,拿,拿,Jon,17 10 10 11,يونان,Jonáš,Jona,Jonás,Joona,Jonas,Jónás,Giona,요나,Jonas,Jona,Jonas,Иона,Giô-na
+Micah,彌迦書,弥迦书,Mic,彌,弥,Mic,16 13 12 13 15 16 20,ميخا,Micheáš,Micha,Miqueas,Miika,Michée,Mikeás,Michea,미가,Michæa,Micha,Miqueias,Михей,Mi-chê
+Nahum,那鴻書,那鸿书,Nah,鴻,鸿,Na,15 13 19,ناحوم,Nahum,Nahum,Nahum,Naahum,Nahum,Náhum,Naum,나훔,Nahum,Nahum,Naum,Наум,Na-hum
+Habakkuk,哈巴谷書,哈巴谷书,Hab,哈,哈,Hab,17 20 19,حبقوق,Abakuk,Habakuk,Habacuc,Habakuk,Habacuc,Habakuk,Abacuc,하박국,Habacuc,Habakuk,Habacuque,Аввакум,Ha-ba-cúc
+Zephaniah,西番雅書,西番雅书,Zep,番,番,Zep,18 15 20,صفنيا,Sofoniáš,Zephania,Sofonías,Sefanja,Sophonie,Sofóniás,Sofonia,스바냐,Sophonias,Zefanja,Sofonias,Софония,Sô-phô-ni
+Haggai,哈該書,哈该书,Hag,該,该,Hag,15 23,حجي,Ageus,Haggai,Hageo,Haggai,Aggée,Aggeus,Aggeo,학개,Aggæus,Haggaï,Ageu,Аггей,A-ghê
+Zechariah,撒迦利亞書,撒迦利亚书,Zec,亞,亚,Zec,21 13 10 14 11 15 14 23 17 12 17 14 9 21,زكريا,Zachariáš,Sacharja,Zacarías,Sakarja,Zacharie,Zakariás,Zaccaria,스가랴,Zacharias,Zacharia,Zacarias,Захария,Xa-cha-ri
+Malachi,瑪拉基書,玛拉基书,Mal,瑪,玛,Mal,14 17 18 6,ملاخي,Malachiáš,Maleachi,Malaquías,Malakia,Malachie,Malakiás,Malachia,말라기,Malachias,Maleachi,Malaquias,Малахия,Ma-la-chi
+Matthew,馬太福音,马太福音,Mat,太,太,Mt,25 23 17 25 48 34 29 34 38 42 30 50 58 36 39 28 27 35 30 34 46 46 39 51 46 75 66 20,متى,Matouš,Matthäus,Mateo,Matteus,Matthieu,Máté,Matteo,마태복음,Matthæus,Mattheüs,Mateus,Матфея,Ma-thi-ơ
+Mark,馬可福音,马可福音,Mak,可,可,Mk,45 28 35 41 43 56 37 38 50 52 33 44 37 72 47 20,مرقس,Marek,Markus,Marcos,Markus,Marc,Márk,Marco,마가복음,Marcus,Markus,Marcos,Марка,Mác
+Luke,路加福音,路加福音,Luk,路,路,Lk,80 52 38 44 39 49 50 56 62 42 54 59 35 35 32 31 37 43 48 47 38 71 56 53,لوقا,Lukáš,Lukas,Lucas,Luukas,Luc,Lukács,Luca,누가복음,Lucas,Lukas,Lucas,Луки,Lu-ca
+John,約翰福音,约翰福音,Jhn,約,约,Jn,51 25 36 54 47 71 53 59 41 42 57 50 38 31 27 33 26 40 42 31 25,يوحنا,Jan,Johannes,Juan,Johannes,Jean,János,Giovanni,요한복음,Joannes,Johannes,João,Иоанна,Giăng
+Acts,使徒行傳,使徒行传,Act,徒,徒,Ac,26 47 26 37 42 15 60 40 43 48 30 25 52 28 41 40 34 28 41 38 40 30 35 27 27 32 44 31,أعمال الرسل,Skutky,Apostelgeschichte,Hechos,Apostolien teot,Actes,Apostolok cselekedetei,Atti,사도행전,Actus Apostolorum,Handelingen,Atos,Деяния,Công Vụ Các Sứ Đồ
+Romans,羅馬書,罗马书,Rom,羅,罗,Ro,32 29 31 25 21 23 25 39 33 21 36 21 14 23 33 27,رومية,Římanům,Römer,Romanos,Roomalaiskirje,Romains,Róma,Romani,로마서,Ad Romanos,Romeinen,Romanos,Римлянам,Rô-ma
+1 Corinthians,哥林多前書,哥林多前书,1Co,林前,林前,1Co,31 16 23 21 13 20 40 13 27 33 34 31 13 40 58 24,كورنثوس الأولى,1 Korintským,1. Korinther,1 Corintios,1. Korinttilaiskirje,1 Corinthiens,1 Korinthus,1 Corinzi,고린도전서,I ad Corinthios,1 Korinthe,1 Coríntios,1 Коринфянам,1 Cô-rinh-tô
+2 Corinthians,哥林多後書,哥林多后书,2Co,林後,林后,2Co,24 17 18 18 21 18 16 24 15 18 33 21 14,كورنثوس الثانية,2 Korintským,2. Korinther,2 Corintios,2. Korinttilaiskirje,2 Corinthiens,2 Korinthus,2 Corinzi,고린도후서,II ad Corinthios,2 Korinthe,2 Coríntios,2 Коринфянам,2 Cô-rinh-tô
+Galatians,加拉太書,加拉太书,Gal,加,加,Ga,24 21 29 31 26 18,غلاطية,Galatským,Galater,Gálatas,Galatalaiskirje,Galates,Galata,Galati,갈라디아서,Ad Galatas,Galaten,Gálatas,Галатам,Ga-la-ti
+Ephesians,以弗所書,以弗所书,Eph,弗,弗,Eph,23 22 21 32 33 24,أفسس,Efeským,Epheser,Efesios,Efesolaiskirje,Éphésiens,Efézus,Efesini,에베소서,Ad Ephesios,Efeze,Efésios,Ефесянам,Ê-phê-sô
+Philippians,腓立比書,腓立比书,Phl,腓,腓,Php,30 30 21 23,فيلبي,Filipským,Philipper,Filipenses,Filippiläiskirje,Philippiens,Filippi,Filippesi,빌립보서,Ad Philippenses,Filippenzen,Filipenses,Филиппийцам,Phi-líp
+Colossians,歌羅西書,歌罗西书,Col,西,西,Col,29 23 25 18,كولوسي,Koloským,Kolosser,Colosenses,Kolossalaiskirje,Colossiens,Kolossé,Colossesi,골로새서,Ad Colossenses,Kolossenzen,Colossenses,Колоссянам,Cô-lô-se
+1 Thessalonians,帖撒羅尼迦前書,帖撒罗尼迦前书,1Ts,帖前,帖前,1Th,10 20 13 18 28,تسالونيكي الأولى,1 Tesalonickým,1. Thessalonicher,1 Tesalonicenses,1. Tessalonikalaiskirje,1 Thessaloniciens,1 Thessalonika,1 Tessalonicesi,데살로니가전서,I ad Thessalonicenses,1 Thessalonicenzen,1 Tessalonicenses,1 Фессалоникийцам,1 Tê-sa-lô-ni-ca
+2 Thessalonians,帖撒羅尼迦後書,帖撒罗尼迦后书,2Ts,帖後,帖后,2Th,12 17 18,تسالونيكي الثانية,2 Tesalonickým,2. Thessalonicher,2 Tesalonicenses,2. Tessalonikalaiskirje,2 Thessaloniciens,2 Thessalonika,2 Tessalonicesi,데살로니가후서,II ad Thessalonicenses,2 Thessalonicenzen,2 Tessalonicenses,2 Фессалоникийцам,2 Tê-sa-lô-ni-ca
+1 Timothy,提摩太前書,提摩太前书,1Ti,提前,提前,1Ti,20 15 16 16 25 21,تيموثاوس الأولى,1 Timoteus,1. Timotheus,1 Timoteo,1. Timoteuskirje,1 Timothée,1 Timótheus,1 Timoteo,디모데전서,I ad Timotheum,1 Timotheüs,1 Timóteo,1 Тимофею,1 Ti-mô-thê
+2 Timothy,提摩太後書,提摩太后书,2Ti,提後,提后,2Ti,18 26 17 22,تيموثاوس الثانية,2 Timoteus,2. Timotheus,2 Timoteo,2. Timoteuskirje,2 Timothée,2 Timótheus,2 Timoteo,디모데후서,II ad Timotheum,2 Timotheüs,2 Timóteo,2 Тимофею,2 Ti-mô-thê
+Titus,提多書,提多书,Tit,多,多,Tt,16 15 15,تيطس,Titus,Titus,Tito,Tituskirje,Tite,Titus,Tito,디도서,Ad Titum,Titus,Tito,Титу,Tít
+Philemon,腓利門書,腓利门书,Phm,門,门,Phm,25,فليمون,Filemon,Philemon,Filemón,Filemonkirje,Philémon,Filemon,Filemone,빌레몬서,Ad Philemonem,Filemon,Filemom,Филимону,Phi-lê-môn
+Hebrews,希伯來書,希伯来书,Heb,來,来,Heb,14 18 19 16 14 20 28 13 28 39 40 29 25,العبرانيين,Židům,Hebräer,Hebreos,Heprealaiskirje,Hébreux,Zsidók,Ebrei,히브리서,Ad Hebræos,Hebreeën,Hebreus,Евреям,Hê-bơ-rơ
+James,雅各書,雅各书,Jas,雅,雅,Jas,27 26 18 17 20,يعقوب,Jakub,Jakobus,Santiago,Jaakobin kirje,Jacques,Jakab,Giacomo,야고보서,Jacobi,Jakobus,Tiago,Иакова,Gia-cơ
+1 Peter,彼得前書,彼得前书,1Pe,彼前,彼前,1Pe,25 25 22 19 14,بطرس الأولى,1 Petr,1. Petrus,1 Pedro,1. Pietarin kirje,1 Pierre,1 Péter,1 Pietro,베드로전서,I Petri,1 Petrus,1 Pedro,1 Петра,1 Phi-e-rơ
+2 Peter,彼得後書,彼得后书,2Pe,彼後,彼后,2Pe,21 22 18,بطرس الثانية,2 Petr,2. Petrus,2 Pedro,2. Pietarin kirje,2 Pierre,2 Péter,2 Pietro,베드로후서,II Petri,2 Petrus,2 Pedro,2 Петра,2 Phi-e-rơ
+1 John,約翰壹書,约翰壹书,1Jn,約一,约一,1Jn,10 29 24 21 21,يوحنا الأولى,1 Jan,1. Johannes,1 Juan,1. Johanneksen kirje,1 Jean,1 János,1 Giovanni,요한일서,I Joannis,1 Johannes,1 João,1 Иоанна,1 Giăng
+2 John,約翰貳書,约翰贰书,2Jn,約二,约二,2Jn,13,يوحنا الثانية,2 Jan,2. Johannes,2 Juan,2. Johanneksen kirje,2 Jean,2 János,2 Giovanni,요한이서,II Joannis,2 Johannes,2 João,2 Иоанна,2 Giăng
+3 John,約翰參書,约翰参书,3Jn,約三,约三,3Jn,15,يوحنا الثالثة,3 Jan,3. Johannes,3 Juan,3. Johanneksen kirje,3 Jean,3 János,3 Giovanni,요한삼서,III Joannis,3 Johannes,3 João,3 Иоанна,3 Giăng
+Jude,猶大書,犹大书,Jud,猶,犹,Jud,25,يهوذا,Juda,Judas,Judas,Juudaksen kirje,Jude,Júdás,Giuda,유다서,Judæ,Judas,Judas,Иуды,Giu-đe
+Revelation,啟示錄,启示录,Rev,啟,启,Re,20 29 22 11 14 17 17 13 21 11 19 17 18 20 8 21 18 24 21 15 27 21,الرؤيا,Zjevení,Offenbarung,Apocalipsis,Ilmestyskirja,Apocalypse,Jelenések,Apocalisse,요한계시록,Apocalypsis,Openbaring,Apocalipse,Откровение,Khải Huyền

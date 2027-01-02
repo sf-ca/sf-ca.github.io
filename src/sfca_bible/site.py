@@ -9,7 +9,7 @@ from pathlib import Path
 from string import Template
 from urllib.parse import quote
 
-from . import LANGS, ics, pdf, plan
+from . import LANGS, app, ics, pdf, plan
 from .bible import FIRST, Review, versions
 from .fonts import FONTS
 from .plan import Item
@@ -140,6 +140,7 @@ def build(root: Path, year: int, url: str) -> None:
         ],
     )
     page = files("sfca_bible").joinpath("page.html").read_text(encoding="utf-8")
+    app.build(out / "app")
     (out / "open").mkdir()
     (out / "open" / "index.html").write_text(OPEN, encoding="utf-8")
     years = range(year, year + AHEAD + 1)

@@ -11,6 +11,7 @@ turns them into:
 - a calendar to print, one month to an A5 page
 - the Bible study schedule to print, on one A5 page, in black only
 - a calendar feed (`.ics`) to subscribe to
+- an [app](https://sf-ca.github.io/bible/app/) to tick off the daily reading
 
 English readers can choose which Bible the passages link to. The list comes from
 [biblia.com](https://biblia.com/bible/) each time the site is published.
@@ -47,6 +48,27 @@ publishes the site.
 Bible reading needs nothing: it repeats every year and adapts to the number of
 weekdays.
 
+## The app
+
+<https://sf-ca.github.io/bible/app/> is a web app, for phones first. It can be added to
+the Home Screen and works offline. It is adapted from the
+[Navigators reading plan app](https://github.com/ickc/navigators-bible-reading-plan), whose
+README explains its links, its Bibles and sync in full. In short:
+
+- It has the daily reading only, not the Bible study.
+- It begins in Traditional Chinese, or in the language of the page it was opened from; the
+  row at the top switches to English or Simplified Chinese. Until the reader chooses a
+  Bible, it follows that language. The names of the books are in the language of the Bible.
+- Progress is kept on the device. A reader can back it up to a file, or sync it through a
+  secret gist, `sfca-bible-reading.json`, of their own GitHub account. Nothing is sent to
+  the church.
+- Passages are ordinary links that the Logos app opens on an iPhone, or else biblia.com.
+  Bibles listed as "Logos only" open at `ref.ly/logosres/…`. "Logos on the web" opens
+  `app.logos.com/books/…`, where the New Testament starts at book 61.
+
+`src/sfca_bible/app.py` builds it from `src/sfca_bible/app/`. It works out the days of any
+year by itself, so it needs nothing in a new year.
+
 ## Develop
 
 Install [pixi](https://pixi.sh). `pixi task list` shows every task with its
@@ -57,6 +79,8 @@ pixi run serve       # preview the site on this computer
 pixi run pdf 2027    # write build/pdf/2027-*.pdf, calendars and study schedules
 pixi run ics 2027    # write build/ics/2027/*.ics
 pixi run test
+pixi run browser       # once, to install a browser for the next one
+pixi run test-browser  # use the app in it
 ```
 
 | File | Content |
@@ -65,7 +89,8 @@ pixi run test
 | `data/reading/splits.csv` | which reading to split in two when a year has more days |
 | `data/study/` | the study plan of each year, and what its printed sheet adds |
 | `data/bibles.csv` | the Bibles on biblia.com, and their names in its links; `pixi run bibles` refreshes it |
-| `data/books.csv` | book names, abbreviations, [biblia.com](https://biblia.com) names, and verses in each chapter |
+| `data/app-bibles.csv` | the Bibles offered in the app: `biblia` and `logos` are their names in links, and the first of each language is the default |
+| `data/books.csv` | book names, also in the other languages of the app, abbreviations, [biblia.com](https://biblia.com) names, and verses in each chapter |
 
 The fonts are subsets of EB Garamond and Noto Serif, under the SIL Open Font
 License (`src/sfca_bible/fonts/OFL-*.txt`).

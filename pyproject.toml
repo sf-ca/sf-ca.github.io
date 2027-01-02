@@ -31,6 +31,7 @@ python = "3.13.*"
 fonttools = "*"
 brotli-python = "*"
 icalendar = ">=6"
+nodejs = "24.*"
 pytest = "*"
 ruff = "*"
 typst = "*"
@@ -46,6 +47,8 @@ site = { cmd = "sfca-bible site", description = "Write the web page and its cale
 serve = { cmd = "python -m http.server --directory build/site 8000", depends-on = ["site"], description = "Preview the web page at http://localhost:8000/bible/en/" }
 fonts = { cmd = "python scripts/build_fonts.py", description = "Rebuild the font subsets, when the tests report a missing character" }
 bibles = { cmd = "python scripts/update_bibles.py", description = "Refresh the Bible versions to choose from, from biblia.com" }
-test = { cmd = "pytest -q", description = "Run the tests" }
+test = { cmd = "pytest -q", description = "Run the tests, except those in a browser" }
+browser = { cmd = "npm ci && npm run browser", cwd = "tests/app", description = "Install a browser for the tests of the app (ENGINE=webkit for the engine of Safari)" }
+test-browser = { cmd = "node --test e2e.js", cwd = "tests/app", depends-on = ["site"], description = "Use the app in a browser; run `pixi run browser` once before. SHOTS=<existing folder> saves screenshots" }
 fmt = { cmd = "ruff check --fix . && ruff format .", description = "Lint and format the code" }
 lint = { cmd = "ruff check . && ruff format --check .", description = "Check the code without changing it" }

@@ -3,3 +3,4 @@ pixi.lock merge=binary linguist-language=YAML linguist-generated=true
 *.ttf binary
 *.otf binary
 *.woff2 binary
+*.png binary

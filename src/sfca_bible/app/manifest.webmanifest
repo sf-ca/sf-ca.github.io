@@ -1,0 +1,16 @@
+{
+  "lang": "zh-Hant",
+  "name": "SFCA 讀經 Bible Reading",
+  "short_name": "SFCA 讀經",
+  "description": "三藩市基督教會的讀經進度。The Bible reading plan of San Francisco Church Assembly.",
+  "id": "/bible/app/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
