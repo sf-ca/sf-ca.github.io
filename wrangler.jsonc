@@ -7,7 +7,7 @@
   "account_id": "bc68606ee3a7cd608bae434921fdc22e",
   "compatibility_date": "2026-12-01",
   "main": "node_modules/bible-reading-plans/server/cloudflare.js",
-  "workers_dev": true,
+  "workers_dev": false,
   "preview_urls": false,
   "assets": { "directory": "build/site" },
   "d1_databases": [
